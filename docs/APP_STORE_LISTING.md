@@ -979,8 +979,14 @@ should match the label above.
 - AES-GCM for the encrypted alert thumbnails, the phone-transfer bundle and backup files.
 
 All are published, standard algorithms (IETF RFCs or openly published). None is proprietary.
-This is **not** exempt as "encryption only within Apple's operating system", so the current
-`"ITSAppUsesNonExemptEncryption": false` in `app.json` is **wrong** and should change.
+
+**Info.plist setting: `"ITSAppUsesNonExemptEncryption": false`.** Build 9 (0.3.0) was rejected
+with ITMS-90592 while this was `true`, because a `true` build must carry an export compliance code
+from approved documentation. On 2026-12-20 the encryption documentation questions in App Store
+Connect were answered (standard algorithms, not distributed in France), and Apple's answer was that
+no documents are needed and the app can declare it doesn't use non-exempt encryption in Info.plist.
+So `false` is Apple's expected value for this app. Revisit it if the app is ever sold in France or
+adds proprietary cryptography.
 
 ### US export law (EAR), in practice
 
