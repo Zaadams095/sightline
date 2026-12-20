@@ -8,7 +8,7 @@ const onboarding = {
   welcome: {
     addTitle: 'Add a recorder or camera',
     heroTitle: 'Your cameras.\nYour network.',
-    intro: 'Watch live, look back at recordings and get alerts, straight from your own system. No Sightline account, and no Sightline cloud in between.',
+    intro: 'Watch live, look back at recordings and get alerts, straight from your own system. Your video never goes through a Sightline cloud.',
     findCameras: 'Find my cameras',
     findCamerasDetail: 'Sightline looks around your home Wi-Fi and finds cameras and recorders for you.',
     pickBrand: 'Pick your camera brand',
@@ -152,7 +152,7 @@ const onboarding = {
     prompt: 'Lock Sightline',
     didntWork: (method: string) => `${method} didn’t work. Try again, or tap Not now.`,
     title: 'Keep your cameras private',
-    body: (method: string) => `Use ${method} to open Sightline, so anyone borrowing your phone can’t look at your cameras. No account or password to remember.`,
+    body: (method: string) => `Use ${method} to open Sightline, so anyone borrowing your phone can’t look at your cameras. No password to remember.`,
     turnOn: (method: string) => `Turn on ${method}`,
     changeLater: 'You can change this any time in Settings → Privacy & lock.',
   },

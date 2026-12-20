@@ -3,6 +3,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { Platform, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { AccountSection } from '@/auth/account-section';
 import { confirmRemoveDemo, offerSampleAlert } from '@/components/demo-banner';
 import { Row, Screen, Section, StatusDot, T } from '@/components/ui/primitives';
 import { PRIVACY_URL, SUPPORT_URL } from '@/config';
@@ -138,6 +139,8 @@ export default function SettingsScreen() {
       <Section title={L.recognition}>
         <Row label={nav.peopleVehicles} detail={L.peopleDetail} onPress={() => router.push('/people')} last />
       </Section>
+
+      <AccountSection />
 
       <Section title={L.privacy}>
         <Row label={L.appLock} detail={L.appLockDetail} onPress={() => router.push('/settings/security')} />

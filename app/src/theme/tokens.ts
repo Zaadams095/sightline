@@ -129,3 +129,29 @@ export const MAX_SCALE = { title: 2, heading: 2.4, body: 3.2, label: 2.6, captio
 export const OVERLAY_MAX_SCALE = 1.3;
 /** What "Bigger text" multiplies the iPhone's text size by. */
 export const BIGGER_TEXT = 1.25;
+
+/**
+ * The Sightline mark's own colors. They don't follow light/dark or the accent: the logo
+ * always looks the same, like the app icon. `night` is the launch screen's background
+ * (app.json → expo-splash-screen backgroundColor) and must stay identical to it.
+ */
+export const BRAND = {
+  night: '#080A14',
+  house: '#F6F4FF',
+  glow: '#5B3DFF',
+  rim: '#B98BFF',
+  lensBody: '#0C0D1F',
+  lensBarrel: '#1D1844',
+  lensGlass: '#130F30',
+  blade: '#3A2F7C',
+  beam: '#7B4DFF',
+  glint: '#FFFFFF',
+  /** The tile the logo rests on above the sign-in form, and its edge. */
+  tile: '#15133A',
+  tileEdge: 'rgba(185,139,255,0.35)',
+} as const;
+
+/** Sign-in button marks that must appear in their owners' colors. */
+export const THIRD_PARTY = {
+  google: { blue: '#4285F4', red: '#EA4335', yellow: '#FBBC05', green: '#34A853' },
+} as const;

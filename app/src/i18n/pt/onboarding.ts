@@ -7,7 +7,7 @@ const onboarding: typeof en = {
   welcome: {
     addTitle: 'Adicionar um gravador ou uma câmera',
     heroTitle: 'Suas câmeras.\nSua rede.',
-    intro: 'Assista ao vivo, reveja gravações e receba alertas direto do seu próprio sistema. Sem conta Sightline e sem nuvem Sightline no meio.',
+    intro: 'Assista ao vivo, reveja gravações e receba alertas direto do seu próprio sistema. Seu vídeo nunca passa por uma nuvem Sightline.',
     findCameras: 'Encontrar minhas câmeras',
     findCamerasDetail: 'O Sightline procura no Wi-Fi da sua casa e encontra câmeras e gravadores para você.',
     pickBrand: 'Escolher a marca da câmera',
@@ -142,7 +142,7 @@ const onboarding: typeof en = {
     didntWork: (method) => `O ${method} não funcionou. Tente de novo ou toque em Agora não.`,
     title: 'Mantenha suas câmeras privadas',
     body: (method) =>
-      `Use o ${method} para abrir o Sightline, assim ninguém que pegar seu celular emprestado vê suas câmeras. Sem conta nem senha para lembrar.`,
+      `Use o ${method} para abrir o Sightline, assim ninguém que pegar seu celular emprestado vê suas câmeras. Sem senha para lembrar.`,
     turnOn: (method) => `Ativar ${method}`,
     changeLater: 'Você pode mudar isso a qualquer momento em Ajustes → Privacidade e bloqueio.',
   },

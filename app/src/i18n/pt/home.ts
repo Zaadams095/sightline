@@ -234,7 +234,7 @@ const home: typeof en = {
     groupsDetail: 'Frente da casa, Quintal, Dentro de casa…',
     gridDetail: 'Paredes de câmeras com tamanhos variados',
     wallDetail: 'Parede de câmeras sempre ligada que mostra a campainha quando alguém toca',
-    footer: 'O vídeo vai direto das suas câmeras para você. Sem conta Sightline, sem nuvem Sightline.',
+    footer: 'O vídeo vai direto das suas câmeras para você, nunca por uma nuvem Sightline. Sua conta guarda só o seu login.',
   },
   vpn: {
     scan: 'Escanear o QR code do meu roteador',

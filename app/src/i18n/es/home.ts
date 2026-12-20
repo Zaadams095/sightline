@@ -234,7 +234,7 @@ const home: typeof en = {
     groupsDetail: 'Jardín delantero, Patio trasero, Interior…',
     gridDetail: 'Paredes de cámaras con tamaños a tu gusto',
     wallDetail: 'Pared de cámaras siempre encendida que muestra el timbre cuando alguien llama',
-    footer: 'El vídeo va directo de tus cámaras a ti. Sin cuenta de Sightline, sin nube de Sightline.',
+    footer: 'El vídeo va directo de tus cámaras a ti, nunca a través de una nube de Sightline. Tu cuenta solo guarda tu inicio de sesión.',
   },
   vpn: {
     scan: 'Escanear el código QR de mi router',

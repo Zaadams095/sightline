@@ -8,6 +8,8 @@ import { SymbolView as ExpoSymbolView, type AndroidSymbol, type SFSymbol, type S
  * neutral dot rather than an empty space; add new icons here when you use them.
  */
 export const MATERIAL: Partial<Record<SFSymbol, AndroidSymbol>> = {
+  // iOS only (Sign in with Apple isn't offered on Android); mapped to keep the list complete.
+  'apple.logo': 'login',
   'arrow.counterclockwise': 'replay',
   'arrow.up.left.and.arrow.down.right': 'open_in_full',
   'arrow.up.forward.square': 'open_in_new',

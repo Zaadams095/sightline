@@ -1,0 +1,42 @@
+import type en from '../en/auth.ts';
+
+const auth: typeof en = {
+  welcome: 'Te damos la bienvenida',
+  subtitle: 'Inicia sesión para ver tus cámaras.',
+  continueApple: 'Continuar con Apple',
+  continueGoogle: 'Continuar con Google',
+  or: 'o',
+  emailLabel: 'Correo',
+  emailPlaceholder: 'tu@ejemplo.com',
+  sendCode: 'Enviarme un código',
+  noPassword: 'Sin contraseña. Te enviaremos un código de 6 dígitos.',
+  badEmail: 'Ese correo no parece correcto',
+  checkEmail: 'Revisa tu correo',
+  codeSent: (email: string) => `Escribe el código de 6 dígitos que enviamos a ${email}.`,
+  codeLabel: 'Código',
+  verify: 'Continuar',
+  resend: 'Enviar un código nuevo',
+  resent: 'Código nuevo enviado',
+  changeEmail: 'Usar otro correo',
+  wrongCode: 'Ese código no funcionó. Revísalo e inténtalo de nuevo.',
+  expiredCode: 'Ese código caducó. Pide uno nuevo.',
+  failed: 'Algo salió mal. Revisa tu conexión e inténtalo de nuevo.',
+  needsMore: 'Esta cuenta necesita algo más antes. Contacta con soporte.',
+  // "By continuing … agree to the [Terms] and [Privacy Policy]." Links are the bracketed parts.
+  legalBefore: 'Al continuar, confirmas que tienes 13 años o más y aceptas los ',
+  terms: 'Términos',
+  legalAnd: ' y la ',
+  privacy: 'Política de privacidad',
+  legalAfter: '.',
+  account: 'Cuenta',
+  signOut: 'Cerrar sesión',
+  signOutConfirm: '¿Cerrar sesión en Sightline?',
+  signOutBody: 'Tus cámaras siguen configuradas en este teléfono. Tendrás que iniciar sesión de nuevo para abrir la app.',
+  deleteAccount: 'Eliminar cuenta',
+  deleteConfirm: '¿Eliminar tu cuenta de Sightline?',
+  deleteBody: 'Se eliminarán para siempre tu cuenta y tus datos de inicio de sesión. No se puede deshacer. Tus cámaras y grabaciones no se ven afectadas: siguen en tu propio sistema.',
+  deleteFailed: 'No se pudo eliminar tu cuenta',
+  deleteFailedBody: 'Revisa tu conexión a internet e inténtalo de nuevo. Si sigue fallando, cierra sesión, vuelve a entrar e inténtalo otra vez.',
+};
+
+export default auth;

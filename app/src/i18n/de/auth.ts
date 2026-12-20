@@ -1,0 +1,42 @@
+import type en from '../en/auth.ts';
+
+const auth: typeof en = {
+  welcome: 'Willkommen',
+  subtitle: 'Melde dich an, um deine Kameras zu sehen.',
+  continueApple: 'Weiter mit Apple',
+  continueGoogle: 'Weiter mit Google',
+  or: 'oder',
+  emailLabel: 'E-Mail',
+  emailPlaceholder: 'du@beispiel.de',
+  sendCode: 'Code per E-Mail senden',
+  noPassword: 'Kein Passwort nötig. Wir schicken dir einen 6-stelligen Code.',
+  badEmail: 'Diese E-Mail-Adresse sieht nicht richtig aus',
+  checkEmail: 'Schau in dein Postfach',
+  codeSent: (email: string) => `Gib den 6-stelligen Code ein, den wir an ${email} geschickt haben.`,
+  codeLabel: 'Code',
+  verify: 'Weiter',
+  resend: 'Neuen Code senden',
+  resent: 'Neuer Code gesendet',
+  changeEmail: 'Andere E-Mail verwenden',
+  wrongCode: 'Dieser Code hat nicht funktioniert. Prüfe ihn und versuche es noch einmal.',
+  expiredCode: 'Dieser Code ist abgelaufen. Lass dir einen neuen schicken.',
+  failed: 'Etwas ist schiefgelaufen. Prüfe deine Verbindung und versuche es noch einmal.',
+  needsMore: 'Für dieses Konto fehlt noch etwas. Wende dich an den Support.',
+  // "By continuing … agree to the [Terms] and [Privacy Policy]." Links are the bracketed parts.
+  legalBefore: 'Mit dem Fortfahren bestätigst du, dass du mindestens 13 Jahre alt bist, und stimmst den ',
+  terms: 'Nutzungsbedingungen',
+  legalAnd: ' und der ',
+  privacy: 'Datenschutzerklärung',
+  legalAfter: ' zu.',
+  account: 'Konto',
+  signOut: 'Abmelden',
+  signOutConfirm: 'Von Sightline abmelden?',
+  signOutBody: 'Deine Kameras bleiben auf diesem Telefon eingerichtet. Zum Öffnen der App musst du dich erneut anmelden.',
+  deleteAccount: 'Konto löschen',
+  deleteConfirm: 'Dein Sightline-Konto löschen?',
+  deleteBody: 'Dein Konto und deine Anmeldedaten werden endgültig gelöscht. Das lässt sich nicht rückgängig machen. Deine Kameras und Aufnahmen sind nicht betroffen, sie bleiben auf deinem eigenen System.',
+  deleteFailed: 'Konto konnte nicht gelöscht werden',
+  deleteFailedBody: 'Prüfe deine Internetverbindung und versuche es erneut. Klappt es weiterhin nicht, melde dich ab, wieder an und versuche es noch einmal.',
+};
+
+export default auth;

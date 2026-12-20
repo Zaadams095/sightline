@@ -247,7 +247,7 @@ const home = {
     groupsDetail: 'Front Yard, Back Yard, Indoors…',
     gridDetail: 'Custom multi-size camera walls',
     wallDetail: 'Always-on camera wall that shows the doorbell when someone rings',
-    footer: 'Video goes straight from your cameras to you. No Sightline account, no Sightline cloud.',
+    footer: 'Video goes straight from your cameras to you, never through a Sightline cloud. Your account holds only your sign-in.',
   },
   // Away-from-home (WireGuard) setup
   vpn: {

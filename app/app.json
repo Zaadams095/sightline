@@ -2,13 +2,14 @@
   "expo": {
     "name": "Sightline",
     "slug": "sightline",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "sightline",
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "com.zachadams.sightline",
+      "usesAppleSignIn": true,
       "icon": {
         "light": "./assets/images/icon.png",
         "dark": "./assets/images/icon-dark.png",
@@ -122,6 +123,8 @@
       ],
       "expo-video",
       "expo-secure-store",
+      "expo-apple-authentication",
+      "@clerk/expo",
       "expo-background-task",
       "expo-sqlite",
       [

@@ -11,6 +11,7 @@ import ask from './es/ask.ts';
 import systems from './es/systems.ts';
 import exporting from './es/exporting.ts';
 import wall from './es/wall.ts';
+import auth from './es/auth.ts';
 
 const es: Strings = {
   common,
@@ -25,6 +26,7 @@ const es: Strings = {
   systems,
   exporting,
   wall,
+  auth,
 };
 
 export default es;

@@ -10,6 +10,7 @@ import ask from './en/ask.ts';
 import systems from './en/systems.ts';
 import exporting from './en/exporting.ts';
 import wall from './en/wall.ts';
+import auth from './en/auth.ts';
 
 /** English is the source language: every other language must have exactly these keys. */
 export const en = {
@@ -25,6 +26,7 @@ export const en = {
   systems,
   exporting,
   wall,
+  auth,
 };
 
 export type Strings = typeof en;

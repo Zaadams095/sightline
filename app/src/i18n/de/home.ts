@@ -234,7 +234,7 @@ const home: typeof en = {
     groupsDetail: 'Vorgarten, Garten, Innen …',
     gridDetail: 'Kamerawände mit Kacheln in verschiedenen Größen',
     wallDetail: 'Immer eingeschaltete Kamerawand, die bei einem Klingeln die Türklingel zeigt',
-    footer: 'Das Video geht direkt von deinen Kameras zu dir. Kein Sightline-Konto, keine Sightline-Cloud.',
+    footer: 'Das Video geht direkt von deinen Kameras zu dir, nie über eine Sightline-Cloud. Dein Konto enthält nur deine Anmeldung.',
   },
   vpn: {
     scan: 'QR-Code von meinem Router scannen',

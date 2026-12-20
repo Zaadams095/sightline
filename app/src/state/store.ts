@@ -140,6 +140,12 @@ export interface SecuritySettings {
 
 interface AppState {
   onboarded: boolean;
+  /**
+   * Signed in to the Sightline account on this phone. Lets someone who was signed in still
+   * open their cameras when the account service can't be reached (e.g. home Wi-Fi without internet).
+   */
+  signedInBefore: boolean;
+  setSignedInBefore(v: boolean): void;
   systems: SystemConfig[];
   appearance: Appearance;
   /** Phone stack: ordered camera keys; missing cameras are appended. */
@@ -196,6 +202,7 @@ export const useApp = create<AppState>()(
   persist(
     (set) => ({
       onboarded: false,
+      signedInBefore: false,
       systems: [],
       appearance: DEFAULT_APPEARANCE,
       phoneOrder: [],
@@ -227,6 +234,7 @@ export const useApp = create<AppState>()(
       security: { lockEnabled: false, method: 'device', biometricsWithPin: true, relockAfterSec: 60, hideAppSwitcherPreview: true },
 
       setOnboarded: (onboarded) => set({ onboarded }),
+      setSignedInBefore: (signedInBefore) => set({ signedInBefore }),
       upsertSystem: (s) =>
         set((st) => ({ systems: [...st.systems.filter((x) => x.id !== s.id), s] })),
       removeSystem: (id) => set((st) => ({ systems: st.systems.filter((x) => x.id !== id) })),

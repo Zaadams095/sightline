@@ -234,7 +234,7 @@ const home: typeof en = {
     groupsDetail: 'Devant, Jardin, Intérieur…',
     gridDetail: 'Murs de caméras de tailles variées',
     wallDetail: 'Mur de caméras toujours allumé qui affiche la sonnette quand quelqu’un sonne',
-    footer: 'La vidéo va directement de vos caméras à vous. Pas de compte Sightline, pas de cloud Sightline.',
+    footer: 'La vidéo va directement de vos caméras à vous, jamais par un cloud Sightline. Votre compte ne contient que votre connexion.',
   },
   vpn: {
     scan: 'Scanner le code QR de mon routeur',

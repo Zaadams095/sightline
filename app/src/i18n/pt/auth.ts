@@ -1,0 +1,42 @@
+import type en from '../en/auth.ts';
+
+const auth: typeof en = {
+  welcome: 'Boas-vindas',
+  subtitle: 'Entre para ver suas câmeras.',
+  continueApple: 'Continuar com a Apple',
+  continueGoogle: 'Continuar com o Google',
+  or: 'ou',
+  emailLabel: 'E-mail',
+  emailPlaceholder: 'voce@exemplo.com',
+  sendCode: 'Enviar um código por e-mail',
+  noPassword: 'Sem senha. Enviaremos um código de 6 dígitos.',
+  badEmail: 'Esse e-mail não parece certo',
+  checkEmail: 'Confira seu e-mail',
+  codeSent: (email: string) => `Digite o código de 6 dígitos que enviamos para ${email}.`,
+  codeLabel: 'Código',
+  verify: 'Continuar',
+  resend: 'Enviar um novo código',
+  resent: 'Novo código enviado',
+  changeEmail: 'Usar outro e-mail',
+  wrongCode: 'Esse código não funcionou. Confira e tente de novo.',
+  expiredCode: 'Esse código expirou. Peça um novo.',
+  failed: 'Algo deu errado. Verifique sua conexão e tente de novo.',
+  needsMore: 'Esta conta precisa de mais alguma coisa antes. Fale com o suporte.',
+  // "By continuing … agree to the [Terms] and [Privacy Policy]." Links are the bracketed parts.
+  legalBefore: 'Ao continuar, você confirma ter 13 anos ou mais e concorda com os ',
+  terms: 'Termos',
+  legalAnd: ' e a ',
+  privacy: 'Política de Privacidade',
+  legalAfter: '.',
+  account: 'Conta',
+  signOut: 'Sair',
+  signOutConfirm: 'Sair do Sightline?',
+  signOutBody: 'Suas câmeras continuam configuradas neste telefone. Você precisará entrar de novo para abrir o app.',
+  deleteAccount: 'Excluir conta',
+  deleteConfirm: 'Excluir sua conta Sightline?',
+  deleteBody: 'Sua conta e seus dados de login serão excluídos para sempre. Não dá para desfazer. Suas câmeras e gravações não são afetadas: elas continuam no seu próprio sistema.',
+  deleteFailed: 'Não foi possível excluir sua conta',
+  deleteFailedBody: 'Verifique sua conexão com a internet e tente de novo. Se continuar falhando, saia, entre de novo e tente mais uma vez.',
+};
+
+export default auth;

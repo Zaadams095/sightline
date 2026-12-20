@@ -1,0 +1,42 @@
+import type en from '../en/auth.ts';
+
+const auth: typeof en = {
+  welcome: 'Bienvenue',
+  subtitle: 'Connectez-vous pour voir vos caméras.',
+  continueApple: 'Continuer avec Apple',
+  continueGoogle: 'Continuer avec Google',
+  or: 'ou',
+  emailLabel: 'E-mail',
+  emailPlaceholder: 'vous@exemple.fr',
+  sendCode: 'Recevoir un code par e-mail',
+  noPassword: 'Aucun mot de passe. Nous vous envoyons un code à 6 chiffres.',
+  badEmail: 'Cette adresse e-mail ne semble pas correcte',
+  checkEmail: 'Consultez vos e-mails',
+  codeSent: (email: string) => `Saisissez le code à 6 chiffres envoyé à ${email}.`,
+  codeLabel: 'Code',
+  verify: 'Continuer',
+  resend: 'Envoyer un nouveau code',
+  resent: 'Nouveau code envoyé',
+  changeEmail: 'Utiliser une autre adresse',
+  wrongCode: 'Ce code n’a pas fonctionné. Vérifiez-le et réessayez.',
+  expiredCode: 'Ce code a expiré. Demandez-en un nouveau.',
+  failed: 'Un problème est survenu. Vérifiez votre connexion et réessayez.',
+  needsMore: 'Ce compte a d’abord besoin d’autre chose. Contactez l’assistance.',
+  // "By continuing … agree to the [Terms] and [Privacy Policy]." Links are the bracketed parts.
+  legalBefore: 'En continuant, vous confirmez avoir 13 ans ou plus et acceptez les ',
+  terms: 'Conditions',
+  legalAnd: ' et la ',
+  privacy: 'Politique de confidentialité',
+  legalAfter: '.',
+  account: 'Compte',
+  signOut: 'Se déconnecter',
+  signOutConfirm: 'Se déconnecter de Sightline ?',
+  signOutBody: 'Vos caméras restent configurées sur ce téléphone. Il faudra vous reconnecter pour ouvrir l’app.',
+  deleteAccount: 'Supprimer le compte',
+  deleteConfirm: 'Supprimer votre compte Sightline ?',
+  deleteBody: 'Votre compte et vos informations de connexion seront supprimés définitivement. C’est irréversible. Vos caméras et enregistrements ne sont pas touchés : ils restent sur votre propre système.',
+  deleteFailed: 'Impossible de supprimer votre compte',
+  deleteFailedBody: 'Vérifiez votre connexion internet et réessayez. Si le problème persiste, déconnectez-vous, reconnectez-vous et réessayez.',
+};
+
+export default auth;

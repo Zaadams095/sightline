@@ -16,6 +16,7 @@ import { installCrashHandlers } from '@/diagnostics/log';
 // Picks the app's language (Settings → Appearance, else the iPhone's) before anything shows text.
 import '@/i18n/device';
 import { useT } from '@/i18n/use-t';
+import { AuthRoot } from '@/auth/auth-gate';
 import { BrandIntro } from '@/components/brand-intro';
 import { DialogHost } from '@/components/ui/action-sheet';
 import { startLiveActivities } from '@/alerts/live-activity';
@@ -50,7 +51,7 @@ export default function RootLayout() {
 
   useEffect(() => {
     if (!hydrated) return;
-    // The native splash is hidden by BrandIntro, once its identical first frame is on screen.
+    // The native splash is hidden by BrandIntro (or the sign-in opening), once its identical first frame is on screen.
     void registerBackgroundAlerts();
     void resumeHomeAway();
     // Give the navigator a moment to mount before routing to a tapped notification's clip.
@@ -95,49 +96,56 @@ export default function RootLayout() {
       <QueryClientProvider client={queryClient}>
         <ThemeProvider value={navTheme}>
           <StatusBar style={dark ? 'light' : 'dark'} />
-          <Stack screenOptions={{ headerShadowVisible: false, headerLargeTitleShadowVisible: false, headerBackButtonDisplayMode: 'minimal' }}>
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false }} />
-            <Stack.Screen name="camera/[key]" options={{ headerShown: false, presentation: 'fullScreenModal' }} />
-            <Stack.Screen name="playback" options={{ headerShown: false, presentation: 'fullScreenModal' }} />
-            <Stack.Screen name="clip" options={{ headerShown: false, presentation: 'fullScreenModal' }} />
-            <Stack.Screen name="doorbell" options={{ headerShown: false, presentation: 'fullScreenModal', gestureEnabled: false }} />
-            <Stack.Screen name="timelapse" options={{ headerShown: false, presentation: 'fullScreenModal' }} />
-            <Stack.Screen name="story" options={{ headerShown: false, presentation: 'fullScreenModal' }} />
-            <Stack.Screen name="people" options={{ title: t.home.nav.peopleVehicles }} />
-            <Stack.Screen name="person" options={{ title: '' }} />
-            <Stack.Screen name="ask" options={{ headerShown: false, presentation: 'modal' }} />
-            <Stack.Screen name="settings/appearance" options={{ title: t.common.appearance.title }} />
-            <Stack.Screen name="settings/alerts" options={{ title: t.home.nav.alerts }} />
-            <Stack.Screen name="settings/vpn" options={{ title: t.home.nav.awayFromHome }} />
-            <Stack.Screen name="settings/systems" options={{ title: t.home.nav.recorderOrCamera }} />
-            <Stack.Screen name="settings/cameras" options={{ title: t.home.nav.camerasOrder }} />
-            <Stack.Screen name="settings/grid" options={{ title: t.home.nav.gridLayouts }} />
-            <Stack.Screen name="settings/groups" options={{ title: t.home.nav.cameraGroups }} />
-            <Stack.Screen name="settings/bridge" options={{ title: t.home.nav.instantAlerts }} />
-            <Stack.Screen name="settings/zones" options={{ title: t.home.nav.alertZones, presentation: 'fullScreenModal' }} />
-            <Stack.Screen name="settings/diagnostics" options={{ title: t.home.nav.connectionCheck }} />
-            <Stack.Screen name="settings/home-away" options={{ title: t.home.nav.homeAway }} />
-            <Stack.Screen name="settings/security" options={{ title: t.home.nav.privacyLock }} />
-            <Stack.Screen name="settings/sharing" options={{ title: t.home.nav.sharing }} />
-            <Stack.Screen name="settings/backup" options={{ title: t.home.nav.backup }} />
-            <Stack.Screen name="settings/learned" options={{ title: t.home.nav.learned }} />
-            <Stack.Screen name="settings/checkins" options={{ title: t.home.nav.checkins }} />
-            <Stack.Screen name="settings/checkin" options={{ title: t.home.nav.checkin }} />
-            <Stack.Screen name="settings/wall" options={{ title: t.home.nav.wallDisplay }} />
-            <Stack.Screen name="wall" options={{ headerShown: false, presentation: 'fullScreenModal', gestureEnabled: false, animation: 'fade' }} />
-            <Stack.Screen name="export" options={{ title: t.home.nav.export, presentation: 'modal' }} />
-            <Stack.Screen name="share-neighbors" options={{ title: t.home.nav.shareNeighbors, presentation: 'modal' }} />
-            {/* Deep links sightline://invite?… and sightline://hub?… redirect to the join screen. */}
-            <Stack.Screen name="invite" options={{ headerShown: false }} />
-            <Stack.Screen name="hub" options={{ headerShown: false }} />
-            {/* sightline://tv?… (the QR code on the Apple TV app) connects the TV to a Hub. */}
-            <Stack.Screen name="tv" options={{ title: t.home.nav.connectTv }} />
-          </Stack>
+          {/* Sign-in comes first; the app (and its launch intro) once someone is signed in. */}
+          <AuthRoot
+            app={(intro) => (
+              <>
+              <Stack screenOptions={{ headerShadowVisible: false, headerLargeTitleShadowVisible: false, headerBackButtonDisplayMode: 'minimal' }}>
+                <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+                <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false }} />
+                <Stack.Screen name="camera/[key]" options={{ headerShown: false, presentation: 'fullScreenModal' }} />
+                <Stack.Screen name="playback" options={{ headerShown: false, presentation: 'fullScreenModal' }} />
+                <Stack.Screen name="clip" options={{ headerShown: false, presentation: 'fullScreenModal' }} />
+                <Stack.Screen name="doorbell" options={{ headerShown: false, presentation: 'fullScreenModal', gestureEnabled: false }} />
+                <Stack.Screen name="timelapse" options={{ headerShown: false, presentation: 'fullScreenModal' }} />
+                <Stack.Screen name="story" options={{ headerShown: false, presentation: 'fullScreenModal' }} />
+                <Stack.Screen name="people" options={{ title: t.home.nav.peopleVehicles }} />
+                <Stack.Screen name="person" options={{ title: '' }} />
+                <Stack.Screen name="ask" options={{ headerShown: false, presentation: 'modal' }} />
+                <Stack.Screen name="settings/appearance" options={{ title: t.common.appearance.title }} />
+                <Stack.Screen name="settings/alerts" options={{ title: t.home.nav.alerts }} />
+                <Stack.Screen name="settings/vpn" options={{ title: t.home.nav.awayFromHome }} />
+                <Stack.Screen name="settings/systems" options={{ title: t.home.nav.recorderOrCamera }} />
+                <Stack.Screen name="settings/cameras" options={{ title: t.home.nav.camerasOrder }} />
+                <Stack.Screen name="settings/grid" options={{ title: t.home.nav.gridLayouts }} />
+                <Stack.Screen name="settings/groups" options={{ title: t.home.nav.cameraGroups }} />
+                <Stack.Screen name="settings/bridge" options={{ title: t.home.nav.instantAlerts }} />
+                <Stack.Screen name="settings/zones" options={{ title: t.home.nav.alertZones, presentation: 'fullScreenModal' }} />
+                <Stack.Screen name="settings/diagnostics" options={{ title: t.home.nav.connectionCheck }} />
+                <Stack.Screen name="settings/home-away" options={{ title: t.home.nav.homeAway }} />
+                <Stack.Screen name="settings/security" options={{ title: t.home.nav.privacyLock }} />
+                <Stack.Screen name="settings/sharing" options={{ title: t.home.nav.sharing }} />
+                <Stack.Screen name="settings/backup" options={{ title: t.home.nav.backup }} />
+                <Stack.Screen name="settings/learned" options={{ title: t.home.nav.learned }} />
+                <Stack.Screen name="settings/checkins" options={{ title: t.home.nav.checkins }} />
+                <Stack.Screen name="settings/checkin" options={{ title: t.home.nav.checkin }} />
+                <Stack.Screen name="settings/wall" options={{ title: t.home.nav.wallDisplay }} />
+                <Stack.Screen name="wall" options={{ headerShown: false, presentation: 'fullScreenModal', gestureEnabled: false, animation: 'fade' }} />
+                <Stack.Screen name="export" options={{ title: t.home.nav.export, presentation: 'modal' }} />
+                <Stack.Screen name="share-neighbors" options={{ title: t.home.nav.shareNeighbors, presentation: 'modal' }} />
+                {/* Deep links sightline://invite?… and sightline://hub?… redirect to the join screen. */}
+                <Stack.Screen name="invite" options={{ headerShown: false }} />
+                <Stack.Screen name="hub" options={{ headerShown: false }} />
+                {/* sightline://tv?… (the QR code on the Apple TV app) connects the TV to a Hub. */}
+                <Stack.Screen name="tv" options={{ title: t.home.nav.connectTv }} />
+              </Stack>
+                {intro && <BrandIntro ready={hydrated} />}
+                <AppLockGate />
+              </>
+            )}
+          />
           {/* Android's action sheets and text prompts (iOS uses its own). */}
           <DialogHost />
-          <BrandIntro ready={hydrated} />
-          <AppLockGate />
           {/* Starts WebKit's web process at launch so the first live view doesn't pay for it. */}
           <View style={{ position: 'absolute', width: 1, height: 1, opacity: 0 }} pointerEvents="none">
             <WebView source={{ html: '<html><body></body></html>' }} />

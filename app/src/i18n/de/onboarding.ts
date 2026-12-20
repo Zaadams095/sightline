@@ -7,7 +7,7 @@ const onboarding: typeof en = {
   welcome: {
     addTitle: 'Rekorder oder Kamera hinzufügen',
     heroTitle: 'Deine Kameras.\nDein Netzwerk.',
-    intro: 'Live schauen, Aufnahmen ansehen und Meldungen bekommen – direkt von deinem eigenen System. Kein Sightline-Konto und keine Sightline-Cloud dazwischen.',
+    intro: 'Live schauen, Aufnahmen ansehen und Meldungen bekommen – direkt von deinem eigenen System. Dein Video läuft nie über eine Sightline-Cloud.',
     findCameras: 'Meine Kameras finden',
     findCamerasDetail: 'Sightline sucht in deinem WLAN zu Hause und findet Kameras und Rekorder für dich.',
     pickBrand: 'Kameramarke auswählen',
@@ -142,7 +142,7 @@ const onboarding: typeof en = {
     didntWork: (method) => `${method} hat nicht geklappt. Versuch es noch einmal oder tippe auf „Nicht jetzt“.`,
     title: 'Halte deine Kameras privat',
     body: (method) =>
-      `Öffne Sightline mit ${method}, damit niemand, der sich dein Handy leiht, deine Kameras sehen kann. Kein Konto und kein Passwort zum Merken.`,
+      `Öffne Sightline mit ${method}, damit niemand, der sich dein Handy leiht, deine Kameras sehen kann. Kein Passwort zum Merken.`,
     turnOn: (method) => `${method} einschalten`,
     changeLater: 'Du kannst das jederzeit in Einstellungen → Datenschutz & Sperre ändern.',
   },
