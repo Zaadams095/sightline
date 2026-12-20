@@ -14,19 +14,21 @@ cameras that work with no network and no setup.
 
 ## Sign-in: what App Review needs
 
-### Before submitting: two things that are missing
+### Account deletion (guideline 5.1.1(v))
 
-1. **In-app account deletion: not built yet.** Guideline 5.1.1(v): "Apps that support account
-   creation must also offer account deletion within the app." Settings → Account
-   (`app/src/auth/account-section.tsx`) has only **Sign out**. Apple rejects without it. What it
-   needs: a **Delete account** row in Settings → Account, easy to find, that explains what is
-   deleted, asks once to confirm, deletes the Clerk user (Clerk's `user.delete()` from the app,
-   with "Allow users to delete their accounts" on in the Clerk Dashboard; verify the setting's
-   name), then signs out and shows the sign-in screen. It must delete the account itself, not
-   just sign out or deactivate it, and not send people to email or a website. Nothing on the
-   phone, Hub or iCloud needs to change. Once it exists, the privacy policy's "email us to
-   delete" step (section 14) can point to it as well.
-2. **A demo account the reviewer can sign in with** (below).
+"Apps that support account creation must also offer account deletion within the app." It's
+there: **Settings → Account → Delete account** (`app/src/auth/account-section.tsx`). It says
+what is deleted, asks once to confirm, deletes the Clerk user with Clerk's `user.delete()`,
+then signs out and shows the sign-in screen. Cameras, recordings and settings on the phone,
+Hub and iCloud are left alone. If it fails (no internet), it says so and nothing changes.
+
+Before submitting, check two things:
+
+- In the Clerk Dashboard, users must be allowed to delete their own accounts (a setting under
+  the user/account restrictions; verify its name). If it's off, `user.delete()` fails and the
+  app only shows "Couldn't delete your account".
+- On a TestFlight build, delete a throwaway account and confirm it's gone from the Clerk
+  Dashboard's user list.
 
 ### Demo account
 
