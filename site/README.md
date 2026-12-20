@@ -1,6 +1,6 @@
 # Sightline website (support, privacy, landing page)
 
-Three static pages for the App Store listing. No build step, no JavaScript, no web fonts, no
+Four static pages for the App Store listing and the app. No build step, no JavaScript, no web fonts, no
 trackers: just HTML, one stylesheet and the app icon.
 
 | File | What it is |
@@ -8,12 +8,13 @@ trackers: just HTML, one stylesheet and the app icon.
 | `index.html` | Landing page (marketing URL) |
 | `support.html` | FAQ and contact (support URL, required by App Store Connect) |
 | `privacy.html` | Privacy policy (privacy policy URL, required). Source text: `docs/PRIVACY.md` |
+| `terms.html` | Terms of use, linked from the app's sign-in screen (`TERMS_URL` in `app/src/config.ts`) |
 | `style.css` | Shared dark theme (navy `#080A14`, accent `#7C5CFF`) |
 | `icon.png` | The app icon (`app/assets/images/icon.png`), resized to 256 px |
 
 ## Before publishing
 
-1. **Support email.** Search the three HTML files for `REPLACE-ME` (each spot has a
+1. **Support email.** Search the four HTML files for `REPLACE-ME` (each spot has a
    `SUPPORT_EMAIL` comment next to it) and put in the real address. Use the same address for
    `SUPPORT_EMAIL` in `app/src/config.ts` so "Report a problem" goes there too.
 2. **App Store link.** In `index.html`, replace the `#` at the `APP_STORE_URL` comment with
@@ -23,7 +24,9 @@ trackers: just HTML, one stylesheet and the app icon.
 3. **Privacy policy.** Edit `docs/PRIVACY.md` first, then copy the change into `privacy.html`
    (they're kept by hand so the page stays plain HTML). Have the policy reviewed (see the note at
    the end of `docs/PRIVACY.md`).
-4. Open each page on your phone to check it reads well.
+4. **Terms.** In `terms.html`, put your state at the `GOVERNING_LAW` comment, and have the terms
+   reviewed along with the privacy policy.
+5. Open each page on your phone to check it reads well.
 
 ## Publishing with GitHub Pages (free)
 

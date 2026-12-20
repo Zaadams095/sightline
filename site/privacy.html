@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy – Sightline</title>
-<meta name="description" content="Sightline has no account and no servers of ours. Your video goes from your cameras to your phone. Here is exactly what leaves your phone, and when.">
+<meta name="description" content="Your Sightline account holds only your email, name and sign-ins. Your video goes from your cameras to your phone. Here is exactly what leaves your phone, and when.">
 <meta name="theme-color" content="#080A14">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
@@ -19,12 +19,13 @@
 
 <main class="wrap">
 <h1>Privacy Policy</h1>
-<p class="muted">Effective date: October 11, 2026</p>
+<p class="muted">Effective date: December 20, 2026</p>
 
 <div class="callout">
-  <p><strong>Short version: Sightline has no account and no servers of ours. Your video goes from your cameras to your phone.</strong></p>
+  <p><strong>Short version: You sign in to Sightline with an account, but your video never goes through it. Your video goes from your cameras to your phone.</strong></p>
   <ul>
-    <li>We (the developer) never receive your video, pictures, camera passwords, location or anything else about you. We have no database of users, no analytics and no ads.</li>
+    <li>Your <strong>Sightline account</strong> holds your email address, your name if Apple or Google shares it, and when and on what kind of device you signed in. It’s run for us by <strong>Clerk</strong>, an account service (<a href="#account">section 1</a>). That’s all it holds.</li>
+    <li>We (the developer) never receive your video, pictures, camera passwords, camera addresses, location or anything else about your home. We have no analytics and no ads.</li>
     <li>Sightline talks directly to the cameras and recorders you own, at home or over your own private connection.</li>
     <li>A few features you choose to turn on need outside help: the optional <strong>Sightline Hub</strong> (which runs on your own hardware), <strong>instant alerts</strong> (delivered through Expo, Apple and Google, with what they say end-to-end encrypted), <strong>remote access</strong> (through your own Tailscale account) and <strong>iCloud backup</strong> (your own iCloud). This policy says exactly what each one sends and where.</li>
   </ul>
@@ -34,7 +35,7 @@
 
 <nav aria-label="Contents">
 <ol class="toc">
-  <li><a href="#what">What Sightline is</a></li>
+  <li><a href="#what">What Sightline is, and your account</a></li>
   <li><a href="#cameras">Your cameras and recorders</a></li>
   <li><a href="#hub">Sightline Hub</a></li>
   <li><a href="#alerts">Alerts</a></li>
@@ -57,7 +58,25 @@
 
 <h2 id="what">1. What Sightline is</h2>
 <p>Sightline is a viewer for security cameras and recorders you already own: Frigate, Reolink, Hikvision, Dahua, Amcrest, Lorex, UniFi Protect, Blue Iris, Agent DVR, Shinobi, ZoneMinder, Scrypted, ONVIF cameras, plain stream (RTSP) cameras and more.</p>
-<p>There is no Sightline account, no sign-in and no Sightline cloud. We don’t run servers that your video, pictures or settings pass through.</p>
+<p>There is no Sightline cloud for your cameras. We don’t run servers that your video, pictures, camera passwords or settings pass through.</p>
+<h3 id="account">Your Sightline account</h3>
+<p>Sightline asks you to sign in the first time you open it. We use the account to know it’s you, and later for things like using Sightline on more than one device, sharing with family, and a paid plan. Right now it holds only what’s listed here.</p>
+<ul>
+  <li><strong>How you sign in:</strong> with Apple, with Google, or with your email address and a one-time code we email you. There’s no password.</li>
+  <li><strong>Who runs it:</strong> <strong>Clerk</strong> (Clerk, Inc., United States), an account service, runs the sign-in and stores the account for us. We can see the accounts in Clerk’s dashboard.</li>
+  <li><strong>What the account holds:</strong>
+    <ul>
+      <li>your <strong>email address</strong> (with Sign in with Apple, this can be a private relay address from Apple’s “Hide My Email”);</li>
+      <li>your <strong>name</strong>, and with Google your profile picture, if you sign in with Apple or Google and they share it;</li>
+      <li>an account ID, and which way you signed in (Apple, Google or email);</li>
+      <li><strong>sign-in activity:</strong> when you signed in and when the app last checked your sign-in (usually when it opens), and for each signed-in device the kind of device and system, the IP address it connected from and the rough location (city or country) that IP address suggests.</li>
+    </ul>
+  </li>
+  <li><strong>What it never holds:</strong> your video, pictures, recordings, events, camera names, addresses, usernames or passwords, your Hub, your alert settings, your location, or your familiar faces &amp; vehicles. None of that is sent to Clerk or to us.</li>
+  <li><strong>On your phone:</strong> a sign-in token is kept in the iPhone’s Keychain, so you stay signed in. If you’re already signed in, the app opens your cameras even when the internet is down.</li>
+  <li><strong>Apple and Google.</strong> If you choose Sign in with Apple or Google, they handle that step under their own privacy policies and tell Clerk who you are (an ID, your email address, and your name if you let them). Google’s sign-in opens in a secure browser window. With email, Clerk sends the one-time code.</li>
+  <li><strong>Signing out</strong> (Settings → Account → Sign out) removes the sign-in from this phone. Your account stays until you delete it (<a href="#rights">section 14</a>).</li>
+</ul>
 
 <h2 id="cameras">2. Your cameras and recorders</h2>
 <ul>
@@ -176,13 +195,14 @@
 </ul>
 
 <h2 id="others">13. Who else is involved</h2>
-<p>We don’t sell, rent or share personal information, and we don’t use it for advertising. Sightline contains <strong>no advertising, no analytics and no tracking</strong> SDKs, and does not track you across other companies’ apps or websites. The services below receive only what they need to do their part (delivering a notification, an update or a connection) and are bound by their own privacy terms. We use services that protect data at least as well as this policy describes, and we don’t give them anything else.</p>
+<p>We don’t sell, rent or share personal information, and we don’t use it for advertising. Sightline contains <strong>no advertising, no analytics and no tracking</strong> SDKs, and does not track you across other companies’ apps or websites. The services below receive only what they need to do their part (signing you in, delivering a notification, an update or a connection) and are bound by their own privacy terms. We use services that protect data at least as well as this policy describes, and we don’t give them anything else.</p>
 <div class="table"><table>
   <thead><tr><th>Service</th><th>When</th><th>What they process</th><th>Their policy</th></tr></thead>
   <tbody>
-    <tr><td>Apple</td><td>Push delivery (APNs), iCloud backup and Keychain, Siri, App Store, optional analytics</td><td>Push tokens and notifications whose details are end-to-end encrypted (generic text visible); your encrypted iCloud data; standard App Store data</td><td><a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></td></tr>
+    <tr><td>Clerk (Clerk, Inc., US)</td><td>Always: runs your Sightline account and sign-in</td><td>Your email address; your name (and Google profile picture) if Apple or Google shares it; account ID and sign-in method; sign-in times, device and system type, IP address and the rough location it suggests (<a href="#account">section 1</a>). Never video or anything about your cameras</td><td><a href="https://clerk.com/legal/privacy">clerk.com/legal/privacy</a></td></tr>
+    <tr><td>Apple</td><td>Sign in with Apple (if you choose it), push delivery (APNs), iCloud backup and Keychain, Siri, App Store, optional analytics</td><td>Your Apple sign-in (ID, email or relay address, name if you share it); push tokens and notifications whose details are end-to-end encrypted (generic text visible); your encrypted iCloud data; standard App Store data</td><td><a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></td></tr>
     <tr><td>Expo (650 Industries, Inc.)</td><td>Instant alerts (only with a Hub); app updates</td><td>Push tokens and notifications in transit (details end-to-end encrypted); update checks with a random installation ID</td><td><a href="https://expo.dev/privacy">expo.dev/privacy</a></td></tr>
-    <tr><td>Google</td><td>Instant alerts on Android (FCM)</td><td>Push tokens and notifications in transit (details end-to-end encrypted)</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+    <tr><td>Google</td><td>Sign in with Google (if you choose it); instant alerts on Android (FCM)</td><td>Your Google sign-in (ID, email, name, profile picture); push tokens and notifications in transit (details end-to-end encrypted)</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
     <tr><td>Tailscale</td><td>Hub remote access, only if you turn it on, with your own account</td><td>Connection data, encrypted traffic</td><td><a href="https://tailscale.com/privacy-policy">tailscale.com/privacy-policy</a></td></tr>
     <tr><td>GitHub</td><td>Downloading the Hub; opening setup guides</td><td>Ordinary web request data</td><td><a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a></td></tr>
     <tr><td>Your camera maker</td><td>Always (you connect to their device)</td><td>Whatever their device does; Sightline doesn’t change it</td><td>Your camera maker’s policy</td></tr>
@@ -191,24 +211,27 @@
 
 <h2 id="rights">14. Your rights, retention and deleting your data</h2>
 <ul>
-  <li><strong>We don’t hold your data.</strong> Because there’s no account and no Sightline server, we have no copy of your video, settings, location or face data to look up, correct, export or delete. The only personal information we may receive is a problem report or email you choose to send us.</li>
+  <li><strong>What we hold: only your account.</strong> Through Clerk we hold your Sightline account (<a href="#account">section 1</a>): email address, name if shared, sign-in method and sign-in activity. We have no copy of your video, camera settings, location or face data to look up, correct, export or delete. The only other personal information we may receive is a problem report or email you choose to send us.</li>
+  <li><strong>Deleting your account.</strong> Email us from the address on your account (<a href="#contact">section 18</a>) and ask us to delete it. We delete it from Clerk within 30 days and confirm by email; that signs you out everywhere. (A Delete account button in the app is on the way.) Deleting the account doesn’t touch your cameras, your Hub or your iCloud; deleting the app doesn’t delete the account.</li>
   <li><strong>Where your data lives and how to delete it:</strong>
     <ul>
       <li><em>On your phone:</em> delete the app (or remove individual cameras, faces and settings in the app).</li>
       <li><em>In your iCloud:</em> Settings → Backup &amp; new phone → Delete iCloud backup (or manage it in iOS Settings → [your name] → iCloud).</li>
       <li><em>On your Hub:</em> remove the Hub from the app (the Hub forgets this phone), revoke guests in Settings → Sharing, or uninstall the Hub and delete its data folder.</li>
+      <li><em>Your account (at Clerk):</em> see “Deleting your account” above.</li>
       <li><em>Problem reports you emailed us:</em> ask us to delete them (section 18).</li>
     </ul>
   </li>
-  <li><strong>Retention.</strong> We keep problem reports and support emails only as long as needed to help you and then delete them. We keep nothing else, because we receive nothing else.</li>
-  <li><strong>Your rights.</strong> Depending on where you live (for example under the EU/UK GDPR, the California CCPA/CPRA, or other US state privacy laws), you may have rights to access, correct, delete or port your personal information, and to object to or limit its use. Contact us to use them; we’ll answer within the time the law requires. We don’t sell or “share” personal information for cross-context behavioral advertising, and we don’t use sensitive personal information to infer characteristics about you. We won’t treat you differently for using your rights. If you’re in the EU/UK, our legal basis for handling a problem report is your consent and our legitimate interest in fixing the app, and you may complain to your data protection authority.</li>
+  <li><strong>Retention.</strong> We keep your account for as long as you have it, and delete it when you ask (Clerk may keep it in its backups for a short time afterwards, under its own policy). We keep problem reports and support emails only as long as needed to help you and then delete them. We keep nothing else, because we receive nothing else.</li>
+  <li><strong>Where it’s stored.</strong> Clerk stores accounts in the United States. If you live elsewhere (for example in the EU or UK), your account data is transferred there, under the safeguards in Clerk’s data processing terms (such as the EU Standard Contractual Clauses).</li>
+  <li><strong>Your rights.</strong> Depending on where you live (for example under the EU/UK GDPR, the California CCPA/CPRA, or other US state privacy laws), you may have rights to access, correct, delete or port your personal information, and to object to or limit its use. Contact us to use them; we’ll answer within the time the law requires. We don’t sell or “share” personal information for cross-context behavioral advertising, and we don’t use sensitive personal information to infer characteristics about you. We won’t treat you differently for using your rights. If you’re in the EU/UK, our legal basis for your account is that it’s needed to provide the app you signed up for (contract), and for a problem report your consent and our legitimate interest in fixing the app. You may complain to your data protection authority.</li>
 </ul>
 
 <h2 id="children">15. Children</h2>
 <p>Sightline is not directed to children under 13 (or the minimum age in your country), and we don’t knowingly collect personal information from children. If you believe a child has sent us information, contact us and we’ll delete it.</p>
 
 <h2 id="security">16. Security</h2>
-<p>Passwords and keys are kept in the iOS Keychain. Remote connections use WireGuard or HTTPS. Instant alert text and pictures are end-to-end encrypted between your Hub and your phone. Hub access uses random per-phone keys stored only as scrambled copies (hashes), and pairing works only on your home network. The app can be locked with Face ID, Touch ID or a PIN. No system is perfectly secure: keep your cameras, recorder, Hub and phone updated and use strong passwords.</p>
+<p>Passwords, keys and your sign-in token are kept in the iOS Keychain. Sign-in uses one-time codes or Apple/Google, so there is no Sightline password to steal. Remote connections use WireGuard or HTTPS. Instant alert text and pictures are end-to-end encrypted between your Hub and your phone. Hub access uses random per-phone keys stored only as scrambled copies (hashes), and pairing works only on your home network. The app can be locked with Face ID, Touch ID or a PIN. No system is perfectly secure: keep your cameras, recorder, Hub and phone updated and use strong passwords.</p>
 
 <h2 id="changes">17. Changes to this policy</h2>
 <p>If we change this policy, we’ll update the effective date above and post the new version at the same address. If a change affects what leaves your phone, we’ll also say so in the app’s release notes.</p>
@@ -222,7 +245,7 @@ Email: <a href="mailto:support@REPLACE-ME">support@REPLACE-ME</a></p>
 <footer>
   <div class="wrap">
     <span>© 2026 Zach Adams. Sightline is not affiliated with any camera maker.</span>
-    <span><a href="./">Home</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></span>
+    <span><a href="./">Home</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
   </div>
 </footer>
 </body>

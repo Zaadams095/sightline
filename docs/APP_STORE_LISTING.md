@@ -86,6 +86,11 @@ Publish `site/` first (see `site/README.md`). With the recommended separate publ
 | Privacy Policy URL (required) | `https://zaadams095.github.io/sightline-site/privacy.html` |
 | Support URL (required) | `https://zaadams095.github.io/sightline-site/support.html` |
 | Marketing URL (optional) | `https://zaadams095.github.io/sightline-site/` |
+| Terms of use (linked from the sign-in screen, `TERMS_URL`) | `https://zaadams095.github.io/sightline-site/terms.html` |
+
+App Store Connect has no field for the terms page; the app links to it from the sign-in screen.
+Apple's standard EULA still applies unless you upload a custom one (App Information → License
+Agreement); `site/terms.html` is written to sit alongside it.
 
 Guideline 5.1.1(i) also requires a link to the privacy policy **inside the app**, "in an easily
 accessible manner". The app doesn't have one yet; add a "Privacy policy" row (for example in
@@ -116,14 +121,14 @@ Private viewer for NVR & CCTV
 Can be changed any time without a new build. No brand names here (see section 9).
 
 ```text promo en 170
-All the cameras you already own, in one private app. Watch live, find any moment and get alerts that learn what matters. No account. No cloud. Your video stays yours.
+All the cameras you already own, in one private app. Watch live, find any moment and get alerts that learn what matters. Your video never goes through anyone's cloud.
 ```
 ↳ 166 / 170 characters
 
 ### Description
 
 ```text description en 4000
-Your cameras. Your network. Sightline is one simple, private app for the security cameras and recorders you already own, whatever the brand. Watch live, find any moment and get alerts, straight from your own system. No account. No cloud. Your video goes from your cameras to your phone.
+Your cameras. Your network. Sightline is one simple, private app for the security cameras and recorders you already own, whatever the brand. Watch live, find any moment and get alerts, straight from your own system. Your video goes from your cameras to your phone, never through a cloud.
 
 WORKS WITH WHAT YOU HAVE
 Frigate, Reolink, Hikvision, Annke, Dahua, Amcrest, Lorex, Swann, UniFi Protect, Blue Iris, Agent DVR, Shinobi, ZoneMinder and Scrypted, plus TP-Link Tapo, Wyze, eufy, EZVIZ, Imou and any ONVIF or RTSP camera. Sightline finds cameras on your Wi-Fi and walks you through your brand step by step. No technical setup.
@@ -153,7 +158,8 @@ FAMILIAR FACES & VEHICLES (OPTIONAL)
 Name family members and your car so alerts say who's there. Recognition happens only on your iPhone, and you can delete it any time.
 
 PRIVATE BY DESIGN
-• No sign-up, no ads, no analytics, no tracking
+• Sign in with Apple, Google or your email. Your account never holds your video or camera passwords
+• No ads, no analytics, no tracking
 • Camera passwords stay in your iPhone's Keychain. Settings back up to your own iCloud
 • Lock the app with Face ID
 • Away from home, built-in WireGuard connects only to your own cameras
@@ -169,7 +175,7 @@ No cameras handy? Tap "Try it with sample cameras" to explore every feature.
 
 Some features need a Sightline Hub or a camera that supports them. Cameras that only stream through their maker's cloud can't be shown. Product names are trademarks of their owners; Sightline is not affiliated with or endorsed by any camera maker.
 ```
-↳ 3001 / 4000 characters
+↳ 3090 / 4000 characters
 
 ### Keywords
 
@@ -244,9 +250,9 @@ Works with the cameras you own
 ↳ 30 / 40 characters
 
 ```text caption-9 en 40
-No account. No cloud.
+No cloud for your video
 ```
-↳ 21 / 40 characters
+↳ 23 / 40 characters
 
 ```text caption-10 en 40
 Quieter alerts when you're home
@@ -273,12 +279,12 @@ Videovigilancia privada y NVR
 ↳ 29 / 30 characters
 
 ```text promo es 170
-Todas tus cámaras en una sola app privada. Mira en vivo, encuentra cualquier momento y recibe alertas que aprenden. Sin cuenta. Sin nube. Tu video es solo tuyo.
+Todas tus cámaras en una sola app privada. Mira en vivo, encuentra cualquier momento y recibe alertas que aprenden. Tu video nunca pasa por la nube de nadie.
 ```
-↳ 160 / 170 characters
+↳ 157 / 170 characters
 
 ```text description es 4000
-Tus cámaras. Tu red. Sightline es una app sencilla y privada para las cámaras de seguridad y grabadores que ya tienes, sea cual sea la marca. Mira en vivo, encuentra cualquier momento y recibe alertas directamente desde tu propio sistema. Sin cuenta. Sin nube. El video va de tus cámaras a tu teléfono.
+Tus cámaras. Tu red. Sightline es una app sencilla y privada para las cámaras de seguridad y grabadores que ya tienes, sea cual sea la marca. Mira en vivo, encuentra cualquier momento y recibe alertas directamente desde tu propio sistema. El video va de tus cámaras a tu teléfono, sin pasar por ninguna nube.
 
 FUNCIONA CON LO QUE YA TIENES
 Frigate, Reolink, Hikvision, Annke, Dahua, Amcrest, Lorex, Swann, UniFi Protect, Blue Iris, Agent DVR, Shinobi, ZoneMinder y Scrypted, además de TP-Link Tapo, Wyze, eufy, EZVIZ, Imou y cualquier cámara ONVIF o RTSP. Sightline encuentra las cámaras en tu Wi-Fi y te guía paso a paso según tu marca. Sin configuraciones técnicas.
@@ -308,7 +314,8 @@ ROSTROS Y VEHÍCULOS CONOCIDOS (OPCIONAL)
 Ponle nombre a tu familia y a tu auto para que las alertas digan quién está ahí. El reconocimiento ocurre solo en tu iPhone y puedes borrarlo cuando quieras.
 
 PRIVADA DESDE EL DISEÑO
-• Sin registro, sin anuncios, sin analíticas, sin rastreo
+• Inicia sesión con Apple, Google o tu correo. Tu cuenta nunca guarda tu video ni las contraseñas de tus cámaras
+• Sin anuncios, sin analíticas, sin rastreo
 • Las contraseñas de las cámaras se quedan en el Llavero de tu iPhone. Los ajustes se respaldan en tu propio iCloud
 • Bloquea la app con Face ID
 • Fuera de casa, WireGuard integrado se conecta solo a tus propias cámaras
@@ -324,7 +331,7 @@ iPhone, iPad con modo de pantalla de pared, Apple Watch, Apple TV, Actividades e
 
 Algunas funciones necesitan un Sightline Hub o una cámara compatible. Las cámaras que solo transmiten a través de la nube de su fabricante no se pueden mostrar. Los nombres de productos son marcas de sus respectivos dueños; Sightline no está afiliada ni respaldada por ningún fabricante de cámaras.
 ```
-↳ 3348 / 4000 characters
+↳ 3453 / 4000 characters
 
 ```text keywords es 100b
 seguridad,cctv,rtsp,onvif,dvr,timbre,ptz,grabador,monitor,movimiento,alertas,vigilancia,ip-cam
@@ -383,9 +390,9 @@ Funciona con tus cámaras
 ↳ 24 / 40 characters
 
 ```text caption-9 es 40
-Sin cuenta. Sin nube.
+Tu video, sin nube
 ```
-↳ 21 / 40 characters
+↳ 18 / 40 characters
 
 ```text caption-10 es 40
 Menos alertas cuando estás en casa
@@ -414,12 +421,12 @@ Visionneuse privée NVR et IP
 ↳ 28 / 30 characters
 
 ```text promo fr 170
-Toutes vos caméras dans une seule app privée. Regardez en direct, retrouvez chaque instant et recevez des alertes qui apprennent. Sans compte. Sans cloud.
+Toutes vos caméras dans une seule app privée. Regardez en direct, retrouvez chaque instant et recevez des alertes qui apprennent. Votre vidéo ne passe par aucun cloud.
 ```
-↳ 154 / 170 characters
+↳ 167 / 170 characters
 
 ```text description fr 4000
-Vos caméras. Votre réseau. Sightline est une app simple et privée pour les caméras de sécurité et enregistreurs que vous avez déjà, quelle que soit la marque. Regardez en direct, retrouvez chaque instant et recevez des alertes, directement depuis votre propre système. Sans compte. Sans cloud. La vidéo va de vos caméras à votre téléphone.
+Vos caméras. Votre réseau. Sightline est une app simple et privée pour les caméras de sécurité et enregistreurs que vous avez déjà, quelle que soit la marque. Regardez en direct, retrouvez chaque instant et recevez des alertes, directement depuis votre propre système. La vidéo va de vos caméras à votre téléphone, sans passer par aucun cloud.
 
 COMPATIBLE AVEC CE QUE VOUS AVEZ
 Frigate, Reolink, Hikvision, Annke, Dahua, Amcrest, Lorex, Swann, UniFi Protect, Blue Iris, Agent DVR, Shinobi, ZoneMinder et Scrypted, ainsi que TP-Link Tapo, Wyze, eufy, EZVIZ, Imou et toute caméra ONVIF ou RTSP. Sightline trouve les caméras sur votre Wi-Fi et vous guide pas à pas selon votre marque. Aucune configuration technique.
@@ -449,7 +456,8 @@ VISAGES ET VÉHICULES CONNUS (FACULTATIF)
 Donnez un nom aux membres de la famille et à votre voiture pour que les alertes disent qui est là. La reconnaissance se fait uniquement sur votre iPhone, et vous pouvez tout effacer à tout moment.
 
 PRIVÉE PAR CONCEPTION
-• Pas d'inscription, pas de publicité, pas de statistiques, pas de pistage
+• Connectez-vous avec Apple, Google ou votre e-mail. Votre compte ne contient jamais vos vidéos ni les mots de passe de vos caméras
+• Pas de publicité, pas de statistiques, pas de pistage
 • Les mots de passe des caméras restent dans le trousseau de votre iPhone. Les réglages sont sauvegardés dans votre propre iCloud
 • Verrouillez l'app avec Face ID
 • Hors de chez vous, WireGuard intégré se connecte uniquement à vos propres caméras
@@ -465,7 +473,7 @@ Pas de caméra sous la main ? Touchez « Essayer avec des caméras de démo » p
 
 Certaines fonctions nécessitent un Sightline Hub ou une caméra compatible. Les caméras qui ne diffusent que par le cloud de leur fabricant ne peuvent pas être affichées. Les noms de produits sont des marques de leurs propriétaires ; Sightline n'est affiliée à aucun fabricant de caméras ni approuvée par eux.
 ```
-↳ 3645 / 4000 characters
+↳ 3762 / 4000 characters
 
 ```text keywords fr 100b
 sécurité,vidéosurveillance,cctv,rtsp,onvif,dvr,sonnette,ptz,enregistreur,alerte,mouvement,alarme
@@ -524,9 +532,9 @@ Compatible avec vos caméras
 ↳ 27 / 40 characters
 
 ```text caption-9 fr 40
-Sans compte. Sans cloud.
+Votre vidéo, sans cloud
 ```
-↳ 24 / 40 characters
+↳ 23 / 40 characters
 
 ```text caption-10 fr 40
 Moins d'alertes quand vous êtes là
@@ -548,12 +556,12 @@ Sightline: Kameras zu Hause
 ↳ 30 / 30 characters
 
 ```text promo de 170
-Alle Ihre Kameras in einer privaten App. Live ansehen, jeden Moment wiederfinden und Hinweise bekommen, die dazulernen. Ohne Konto. Ihr Video bleibt Ihres.
+Alle Ihre Kameras in einer privaten App. Live ansehen, jeden Moment wiederfinden und Hinweise bekommen, die dazulernen. Ohne Cloud: Ihr Video bleibt Ihres.
 ```
 ↳ 155 / 170 characters
 
 ```text description de 4000
-Ihre Kameras. Ihr Netzwerk. Sightline ist eine einfache, private App für die Überwachungskameras und Rekorder, die Sie schon haben, egal von welcher Marke. Live ansehen, jeden Moment wiederfinden und Hinweise bekommen, direkt von Ihrem eigenen System. Ohne Konto. Ohne Cloud. Das Video geht von Ihren Kameras auf Ihr Telefon.
+Ihre Kameras. Ihr Netzwerk. Sightline ist eine einfache, private App für die Überwachungskameras und Rekorder, die Sie schon haben, egal von welcher Marke. Live ansehen, jeden Moment wiederfinden und Hinweise bekommen, direkt von Ihrem eigenen System. Das Video geht von Ihren Kameras auf Ihr Telefon, nie über eine Cloud.
 
 FUNKTIONIERT MIT IHREN GERÄTEN
 Frigate, Reolink, Hikvision, Annke, Dahua, Amcrest, Lorex, Swann, UniFi Protect, Blue Iris, Agent DVR, Shinobi, ZoneMinder und Scrypted, dazu TP-Link Tapo, Wyze, eufy, EZVIZ, Imou und jede ONVIF- oder RTSP-Kamera. Sightline findet die Kameras in Ihrem WLAN und führt Sie Schritt für Schritt durch die Einrichtung Ihrer Marke. Ganz ohne Technikkenntnisse.
@@ -583,7 +591,8 @@ BEKANNTE GESICHTER & FAHRZEUGE (OPTIONAL)
 Geben Sie Familienmitgliedern und Ihrem Auto einen Namen, damit Hinweise sagen, wer da ist. Die Erkennung läuft nur auf Ihrem iPhone, und Sie können alles jederzeit löschen.
 
 PRIVAT VON GRUND AUF
-• Keine Anmeldung, keine Werbung, keine Analyse, kein Tracking
+• Anmelden mit Apple, Google oder Ihrer E-Mail. Ihr Konto enthält nie Ihre Videos oder Kamera-Passwörter
+• Keine Werbung, keine Analyse, kein Tracking
 • Kamera-Passwörter bleiben im Schlüsselbund Ihres iPhone. Einstellungen werden in Ihrer eigenen iCloud gesichert
 • App mit Face ID sperren
 • Unterwegs verbindet das integrierte WireGuard nur mit Ihren eigenen Kameras
@@ -599,7 +608,7 @@ Keine Kamera zur Hand? Tippen Sie auf „Mit Beispielkameras ausprobieren“ und
 
 Manche Funktionen brauchen einen Sightline Hub oder eine Kamera, die sie unterstützt. Kameras, die nur über die Cloud ihres Herstellers senden, können nicht angezeigt werden. Produktnamen sind Marken ihrer jeweiligen Inhaber; Sightline ist mit keinem Kamerahersteller verbunden und wird von keinem unterstützt.
 ```
-↳ 3477 / 4000 characters
+↳ 3562 / 4000 characters
 
 ```text keywords de 100b
 sicherheit,videoüberwachung,cctv,rtsp,onvif,nvr,dvr,türklingel,ptz,rekorder,alarm,bewegung,ip-cam
@@ -658,9 +667,9 @@ Passt zu Ihren Kameras
 ↳ 22 / 40 characters
 
 ```text caption-9 de 40
-Ohne Konto. Ohne Cloud.
+Ihr Video, ohne Cloud
 ```
-↳ 23 / 40 characters
+↳ 21 / 40 characters
 
 ```text caption-10 de 40
 Ruhiger, wenn Sie zu Hause sind
@@ -682,12 +691,12 @@ Visualizador privado de NVR
 ↳ 27 / 30 characters
 
 ```text promo pt-BR 170
-Todas as suas câmeras em um só app privado. Veja ao vivo, encontre qualquer momento e receba alertas que aprendem. Sem conta. Sem nuvem. Seu vídeo é só seu.
+Todas as suas câmeras em um só app privado. Veja ao vivo, encontre qualquer momento e receba alertas que aprendem. Seu vídeo nunca passa pela nuvem de ninguém.
 ```
-↳ 156 / 170 characters
+↳ 159 / 170 characters
 
 ```text description pt-BR 4000
-Suas câmeras. Sua rede. O Sightline é um app simples e privado para as câmeras de segurança e gravadores que você já tem, de qualquer marca. Veja ao vivo, encontre qualquer momento e receba alertas direto do seu próprio sistema. Sem conta. Sem nuvem. O vídeo vai das suas câmeras para o seu celular.
+Suas câmeras. Sua rede. O Sightline é um app simples e privado para as câmeras de segurança e gravadores que você já tem, de qualquer marca. Veja ao vivo, encontre qualquer momento e receba alertas direto do seu próprio sistema. O vídeo vai das suas câmeras para o seu celular, sem passar por nenhuma nuvem.
 
 FUNCIONA COM O QUE VOCÊ JÁ TEM
 Frigate, Reolink, Hikvision, Annke, Dahua, Amcrest, Lorex, Swann, UniFi Protect, Blue Iris, Agent DVR, Shinobi, ZoneMinder e Scrypted, além de TP-Link Tapo, Wyze, eufy, EZVIZ, Imou e qualquer câmera ONVIF ou RTSP. O Sightline encontra as câmeras no seu Wi-Fi e mostra o passo a passo da sua marca. Sem configuração técnica.
@@ -717,7 +726,8 @@ ROSTOS E VEÍCULOS CONHECIDOS (OPCIONAL)
 Dê nome às pessoas da família e ao seu carro para que os alertas digam quem está lá. O reconhecimento acontece só no seu iPhone, e você pode apagar tudo quando quiser.
 
 PRIVADO DESDE A ORIGEM
-• Sem cadastro, sem anúncios, sem análises, sem rastreamento
+• Entre com Apple, Google ou seu e-mail. Sua conta nunca guarda seus vídeos nem as senhas das câmeras
+• Sem anúncios, sem análises, sem rastreamento
 • As senhas das câmeras ficam nas Chaves do seu iPhone. Os ajustes têm backup no seu próprio iCloud
 • Bloqueie o app com o Face ID
 • Fora de casa, o WireGuard integrado conecta só às suas próprias câmeras
@@ -733,7 +743,7 @@ Sem câmeras à mão? Toque em "Experimentar com câmeras de exemplo" para conhe
 
 Alguns recursos precisam de um Sightline Hub ou de uma câmera compatível. Câmeras que só transmitem pela nuvem do fabricante não podem ser exibidas. Os nomes de produtos são marcas de seus respectivos donos; o Sightline não é afiliado nem endossado por nenhum fabricante de câmeras.
 ```
-↳ 3314 / 4000 characters
+↳ 3410 / 4000 characters
 
 ```text keywords pt-BR 100b
 segurança,monitoramento,cctv,rtsp,onvif,dvr,campainha,ptz,gravador,alerta,movimento,vigilância
@@ -792,9 +802,9 @@ Funciona com suas câmeras
 ↳ 25 / 40 characters
 
 ```text caption-9 pt-BR 40
-Sem conta. Sem nuvem.
+Seu vídeo, sem nuvem
 ```
-↳ 21 / 40 characters
+↳ 20 / 40 characters
 
 ```text caption-10 pt-BR 40
 Menos alertas quando está em casa
@@ -881,11 +891,17 @@ App Store Connect → App Privacy. Apple's definitions
   `expo-updates`) are in the app, so Expo counts.
 - Data the user's own equipment receives (cameras, recorder, their Hub) and data in the user's
   own iCloud are not accessible to the developer or a partner, so they're not "collected".
+- **The account (Clerk) is collected.** Since December 2026 sign-in is required, and the
+  account is kept by Clerk (whose SDK is in the app) and visible to us in Clerk's dashboard.
 
 ### Data type by data type
 
 | Data | Leaves the phone? | Collected (Apple's sense)? | Reasoning |
 | --- | --- | --- | --- |
+| Email address (account) | App → Clerk, at sign-in | **Yes: Contact Info → Email Address** | Linked to the user; App Functionality only; not tracking. With Sign in with Apple it may be a relay address; still declare it. |
+| Name (from Apple or Google), Google profile picture | Apple/Google → Clerk, at sign-in, if shared | **Yes: Contact Info → Name** | Linked; App Functionality; not tracking. Apple has no separate type for a profile photo from a sign-in; "Name" plus "User ID" covers the account (verify). |
+| Clerk user ID | Clerk, for the life of the account | **Yes: Identifiers → User ID** | Linked; App Functionality; not tracking. |
+| Sign-in activity (times, device/OS type, IP address, rough location from IP) | App → Clerk, at sign-in and each session check | **Probably not a separate type** (verify) | Used only to keep sessions secure and show signed-in devices. If you ever use it for anything else (for example counting active users), declare *Usage Data → Product Interaction*; if Apple's reviewer asks about the IP-based location, *Location → Coarse Location*, App Functionality, Linked. |
 | Video, pictures, audio (Talk) | To the user's own cameras/Hub only | **No** | Never reaches us or a partner. |
 | Push notification text (camera name, detected objects, recognized names) | Hub → Expo → APNs/FCM, **end-to-end encrypted** (`bridge/seal.go`); only generic text ("Activity on your cameras") is readable | **No** (see below) | Partners only see ciphertext they can't open; thumbnail is encrypted too. Older Hubs/apps still send readable text, which Expo doesn't store "longer than it takes to deliver" ([Expo FAQ](https://docs.expo.dev/push-notifications/faq/)). |
 | Push token + Expo installation ID | App → Expo (only when a Hub is added) | **Yes, probably: Identifiers → Device ID** | Expo keeps the token mapping for as long as the token is used, so pushes can be routed. That's longer than real time, by a partner whose SDK is in the app. |
@@ -897,7 +913,7 @@ App Store Connect → App Privacy. Apple's definitions
 | Crash logs via Apple ("Share With App Developers") | Apple → developer | **No** (Apple's own system) | Collected by Apple under the user's iOS setting, not by code in the app. |
 | iCloud backup / Keychain | User's own iCloud | **No** | Not accessible to us. |
 
-### The two judgment calls
+### The judgment calls
 
 **1. Push text through Expo.** Current Hubs and apps encrypt the alert text end to end
 (`bridge/seal.go`): Expo, Apple and Google only see generic text ("Activity on your cameras") and
@@ -912,20 +928,28 @@ installation identifiers that a partner keeps beyond real time. They're not link
 not used for tracking, and only used to make the app work. Apple's "Device ID" type covers
 "device-level IDs", and the conservative reading is that these count.
 
-**Recommendation: declare one data type:**
+**Recommendation: declare one data type for Expo:**
 
 - **Identifiers → Device ID**
   - Used for: **App Functionality** (only)
   - Linked to the user's identity: **No**
   - Used for tracking: **No**
 
-That changes the label from "Data Not Collected" to "Data Not Linked to You: Identifiers". It's
-honest, it's what Expo-based apps commonly declare, and it can't be held against you later.
-The alternative, "Data Not Collected", is defensible only if you treat Expo's IDs as operational
-plumbing outside the definition; it's the better marketing badge but the weaker position. If
-you want "Data Not Collected" without the debate, remove the cause: turn off EAS Update in
-release builds (`updates.enabled: false` or `checkAutomatically: "NEVER"`, at the cost of
-over-the-air fixes) and keep push (needed for the Hub) as the only Expo flow, then re-decide.
+It's honest, it's what Expo-based apps commonly declare, and it can't be held against you later.
+(Before sign-in was required, the alternative was "Data Not Collected" by turning off EAS
+Update. With a required account that badge is no longer possible, so there's no reason to give
+up over-the-air fixes for it.)
+
+**3. The account (Clerk).** Declare, all for **App Functionality** only, **Linked to the
+user**, **not used for tracking**:
+
+- **Contact Info → Email Address**
+- **Contact Info → Name**
+- **Identifiers → User ID**
+
+The label then reads "Data Linked to You: Contact Info, Identifiers" and "Data Not Linked to
+You: Identifiers". When device sync, family sharing or a paid plan send more to an account,
+update this table and the privacy policy first.
 
 **Problem reports.** Emailed reports meet all four of Apple's "optional disclosure" criteria:
 not used for tracking or advertising; infrequent and not part of primary functionality; the
@@ -1028,13 +1052,22 @@ skip that would be an inaccurate declaration, and you, not Apple, are liable for
 
 ## 13. App Review information
 
-Sign-in required: **No.** Contact: your name, phone and email. Attach a short screen recording
-(optional but helpful) of Demo mode and of a real camera if you can.
+Sign-in required: **Yes.** Give a demo account in **Sign-in information** (see
+`docs/APP_REVIEW.md` → Demo account: an email-code account the reviewer can open without a
+mailbox). Contact: your name, phone and email. Attach a short screen recording (optional but
+helpful) of signing in, Demo mode and a real camera if you can.
+
+**Account deletion (guideline 5.1.1(v)) isn't in the app yet** (Settings → Account has only
+Sign out). Apple rejects apps with account creation but no in-app deletion; build it before
+submitting (`docs/APP_REVIEW.md` → Account deletion).
 
 Notes (paste into **App Review Information → Notes**; this merges `docs/APP_REVIEW.md`):
 
 ```text review-notes en 4000
-Sightline shows video from security cameras and recorders that people already own and run at home (Frigate, Reolink, Hikvision, Dahua/Amcrest/Lorex, UniFi Protect, Blue Iris, ONVIF cameras and more). There is no account, no sign-in and no server of ours.
+Sightline shows video from security cameras and recorders that people already own and run at home (Frigate, Reolink, Hikvision, Dahua/Amcrest/Lorex, UniFi Protect, Blue Iris, ONVIF cameras and more). Video never goes through a server of ours: it goes from the user's cameras to their phone.
+
+SIGN-IN
+Sign in with the demo account in Sign-in information: type the email in the Email field, tap "Email me a code", then enter the code given there. Sign-in is required because the account is what Sightline's account features are built on (using it on more than one device, sharing with family, and a paid plan); the account holds only the email address and name. Sign in with Apple is offered next to Google. Account deletion: Settings > Account > Delete account.
 
 HOW TO REVIEW WITHOUT CAMERAS
 On the first screen, under "No cameras handy?", tap "Try it with sample cameras". This adds five built-in sample cameras (Front Door doorbell, Driveway, Backyard, Garage, Living Room) with sample video and a week of sample events. It works offline and sends nothing anywhere. Sample cameras are marked SAMPLE.
@@ -1064,7 +1097,7 @@ Local Network: to find and reach cameras at home (not needed for the samples). C
 
 Optional Sightline Hub: free software the user runs on their own hardware (Home Assistant add-on or Docker) for instant alerts, remote access and sharing. Not needed for review.
 ```
-↳ 3286 / 4000 characters
+↳ 3792 / 4000 characters
 
 Apple's limit for the Notes field is 4,000 characters (verify in App Store Connect).
 
@@ -1123,8 +1156,12 @@ translated. Avoid real addresses, faces or license plates (the samples have none
 2. **Support email** for the website, privacy policy and `SUPPORT_EMAIL` in `app/src/config.ts`.
 3. **Where the site lives**: a separate public `sightline-site` repo (recommended), the future
    public Hub repo, or paying for Pages on the private repo (`site/README.md`).
-4. **App Privacy label**: declare "Identifiers → Device ID (not linked, app functionality)"
-   (recommended) or "Data Not Collected", possibly after turning off EAS Update (section 11).
+4. **App Privacy label**: declare "Identifiers → Device ID (not linked)" for Expo, plus
+   "Contact Info → Email Address, Name" and "Identifiers → User ID" (linked) for the account
+   (section 11). "Data Not Collected" is no longer possible with a required account.
+8. **Sign-in for App Review**: set up the demo account and build in-app account deletion before
+   submitting, and decide how to answer guideline 5.1.1(v) while the account features are still
+   to come (`docs/APP_REVIEW.md`).
 5. **France**: file the ANSSI declaration or launch without France (section 12), and set
    `ITSAppUsesNonExemptEncryption` to `true`.
 6. **Apple TV in the description**: keep "Apple TV" only if the tvOS app ships under the same
