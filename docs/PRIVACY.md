@@ -337,11 +337,11 @@ we don't give them anything else.
   video, camera settings, location or face data to look up, correct, export or delete. The
   only other personal information we may receive is a problem report or email you choose to
   send us.
-- **Deleting your account.** Email us from the address on your account (section 18) and ask us
-  to delete it. We delete it from Clerk within 30 days and confirm by email; that signs you
-  out everywhere. (A Delete account button in the app is on the way.) Deleting the account
-  doesn't touch your cameras, your Hub or your iCloud; deleting the app doesn't delete the
-  account.
+- **Deleting your account.** In the app: **Settings → Account → Delete account**. It deletes
+  the account from Clerk straight away and signs you out. If you can't use the app, email us
+  from the address on your account (section 18) and we'll delete it within 30 days and confirm.
+  Deleting the account doesn't touch your cameras, your Hub or your iCloud; deleting the app
+  doesn't delete the account.
 - **Where your data lives and how to delete it:**
   - *On your phone:* delete the app (or remove individual cameras, faces and settings in the
     app).
@@ -405,6 +405,6 @@ Code behind each claim: push sealing `bridge/seal.go` (opened by
 `app/targets/notification-service/NotificationService.swift`, `app/modules/android-notify` and
 `app/src/alerts/sealed.ts`); rounded location `app/src/alerts/smart.ts` `sunPlace`; face data
 kept out of device backups `app/src/familiar/storage.ts`; Android backup off `app/app.json`;
-account and sign-in (Clerk) `app/src/auth/` (December 2026: sign-out only, no in-app account
-deletion yet). Clerk's own privacy policy, data processing terms and storage region should be
+account and sign-in (Clerk) `app/src/auth/`; in-app account deletion
+`app/src/auth/account-section.tsx` (Clerk `user.delete()`). Clerk's own privacy policy, data processing terms and storage region should be
 checked against section 1 and section 14 before publishing.*

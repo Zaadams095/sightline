@@ -1057,9 +1057,8 @@ Sign-in required: **Yes.** Give a demo account in **Sign-in information** (see
 mailbox). Contact: your name, phone and email. Attach a short screen recording (optional but
 helpful) of signing in, Demo mode and a real camera if you can.
 
-**Account deletion (guideline 5.1.1(v)) isn't in the app yet** (Settings → Account has only
-Sign out). Apple rejects apps with account creation but no in-app deletion; build it before
-submitting (`docs/APP_REVIEW.md` → Account deletion).
+Account deletion (guideline 5.1.1(v)) is in the app: Settings → Account → Delete account. Check
+it works on TestFlight first (`docs/APP_REVIEW.md` → Account deletion).
 
 Notes (paste into **App Review Information → Notes**; this merges `docs/APP_REVIEW.md`):
 
@@ -1159,12 +1158,12 @@ translated. Avoid real addresses, faces or license plates (the samples have none
 4. **App Privacy label**: declare "Identifiers → Device ID (not linked)" for Expo, plus
    "Contact Info → Email Address, Name" and "Identifiers → User ID" (linked) for the account
    (section 11). "Data Not Collected" is no longer possible with a required account.
-8. **Sign-in for App Review**: set up the demo account and build in-app account deletion before
-   submitting, and decide how to answer guideline 5.1.1(v) while the account features are still
-   to come (`docs/APP_REVIEW.md`).
 5. **France**: file the ANSSI declaration or launch without France (section 12), and set
    `ITSAppUsesNonExemptEncryption` to `true`.
 6. **Apple TV in the description**: keep "Apple TV" only if the tvOS app ships under the same
    App Store record at launch; otherwise remove it from all five descriptions.
 7. **Price**: not covered here (free/paid/in-app purchase). Guideline 2.3.7 keeps prices out of
    the name, subtitle and screenshots either way.
+8. **Sign-in for App Review**: set up the demo account, check that Clerk lets users delete their
+   own accounts, and decide how to answer guideline 5.1.1(v) while the account features are
+   still to come (`docs/APP_REVIEW.md`).
