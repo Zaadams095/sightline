@@ -173,6 +173,14 @@ export interface MediaSource {
   headers?: Record<string, string>;
 }
 
+/** Low-resolution previews for scrubbing (see CameraSystemAdapter.scrubPreviews). */
+export interface ScrubPreviews {
+  /** Short low-res videos in which video time t is wall time `start + t`. */
+  clips: { uri: string; start: number; end: number }[];
+  /** Single pictures, oldest first (e.g. for the hour still being recorded). */
+  frames: { uri: string; time: number }[];
+}
+
 /** How a camera's live video is delivered. 'rtsp' is restreamed in-app (see systems/live.ts). */
 export type LiveSource =
   | { kind: 'mse'; wsUrl: string }
@@ -253,6 +261,13 @@ export interface CameraSystemAdapter {
   applyZones?(cameraId: string, zones: AlertZone[]): Promise<string>;
   /** Short preview video of a review item (for notification attachments). */
   previewClip?(item: ReviewItem): MediaSource;
+  /**
+   * Small, quick-loading pictures of the recordings between two times, shown while the user
+   * drags the timeline so they can see where they are before the full video loads.
+   */
+  scrubPreviews?(cameraId: string, start: number, end: number): Promise<ScrubPreviews>;
+  /** One still picture from the recordings at a moment (slower; used where no preview exists). */
+  recordingStill?(cameraId: string, time: number, opts?: { height?: number }): MediaSource;
   /** Smart search by description or visual similarity. Throws a readable error if unsupported. */
   search?(q: { query: string; type: 'description' | 'thumbnail'; cameras?: string[]; limit?: number }): Promise<SearchHit[]>;
   /** Camera groups defined on the recorder (camera IDs). */

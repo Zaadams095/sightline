@@ -11,12 +11,14 @@ import type {
   PtzInfo,
   RecordingSegment,
   ReviewItem,
+  ScrubPreviews,
   Severity,
   SystemCapabilities,
   SystemConfig,
   TalkTarget,
 } from '@/systems/types';
 import { fetchWithTimeout } from '@/util/fetch';
+import { previewFrameTime } from '@/util/scrub';
 import { tr } from '@/i18n';
 
 /**
@@ -249,6 +251,35 @@ export class FrigateAdapter implements CameraSystemAdapter {
     const s = Math.floor(start);
     const e = Math.min(Math.ceil(end), s + 7200);
     return { kind: 'vod', uri: `${this.baseUrl}/vod/${encodeURIComponent(cameraId)}/start/${s}/end/${e}/master.m3u8` };
+  }
+
+  /**
+   * Frigate's own scrubbing previews: one small 180p video per finished hour (its time runs
+   * with the clock), and single pictures for the hour still being recorded.
+   */
+  async scrubPreviews(cameraId: string, start: number, end: number): Promise<ScrubPreviews> {
+    const cam = encodeURIComponent(cameraId);
+    const range = `/start/${Math.floor(start)}/end/${Math.ceil(end)}`;
+    const recent = end > Date.now() / 1000 - 2 * 3600;
+    const [clips, frames] = await Promise.all([
+      // 404 just means no finished hour in this range yet.
+      this.get<{ src: string; start: number; end: number }[]>(`/api/preview/${cam}${range}`).catch(() => []),
+      recent ? this.get<string[]>(`/api/preview/${cam}${range}/frames`).catch(() => []) : Promise.resolve([]),
+    ]);
+    return {
+      clips: (Array.isArray(clips) ? clips : [])
+        .filter((c) => typeof c.src === 'string')
+        .map((c) => ({ uri: `${this.baseUrl}${c.src.startsWith('/') ? '' : '/'}${c.src}`, start: c.start, end: c.end })),
+      frames: (Array.isArray(frames) ? frames : [])
+        .map((name) => ({ name, time: previewFrameTime(name) }))
+        .filter((f) => Number.isFinite(f.time))
+        .sort((a, b) => a.time - b.time)
+        .map((f) => ({ uri: this.url(`/api/preview/${encodeURIComponent(f.name)}/thumbnail.webp`), time: f.time })),
+    };
+  }
+
+  recordingStill(cameraId: string, time: number, opts?: { height?: number }): MediaSource {
+    return { uri: this.url(`/api/${encodeURIComponent(cameraId)}/recordings/${time.toFixed(1)}/snapshot.jpg`, { height: opts?.height }) };
   }
 
   clip(cameraId: string, start: number, end: number): MediaSource {
@@ -491,3 +522,4 @@ function parseJson<T>(text: string): T {
     throw new Error(tr().systems.http.unexpectedReply('Frigate'));
   }
 }
+

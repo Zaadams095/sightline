@@ -8,9 +8,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { SamplePill } from '@/components/demo-banner';
 import { DayOverview } from '@/components/playback/day-overview';
+import { ScrubPreview } from '@/components/playback/scrub-preview';
 import { StreamPlayback } from '@/components/playback/stream-playback';
 import { SyncedPip } from '@/components/playback/synced-pip';
 import { Timeline } from '@/components/timeline';
+import { VerticalTimeline } from '@/components/playback/vertical-timeline';
 import { showActionSheet } from '@/components/ui/action-sheet';
 import { Chip, T } from '@/components/ui/primitives';
 import { SymbolView } from '@/components/ui/symbol';
@@ -26,9 +28,14 @@ import { seekPlayer, setPlayerRate } from '@/util/player';
 import { shareClip } from '@/util/share';
 import { clipSegments, playerToWall, wallToPlayer } from '@/util/vod-time';
 
-const HALF_WINDOW = 30 * 60;
+// Two hours per playlist (Frigate's limit): fewer full reloads when scrubbing further away.
+const HALF_WINDOW = 60 * 60;
+/** Longest the preview stays up after letting go, if the video never shows the new spot. */
+const HOLD_MAX_MS = 5000;
 const SPEEDS = [1, 2, 4, 8];
-const ZOOMS = [0.4, 1.5, 4];
+const ZOOMS = [0.4, 1.5, 4, 8];
+// Upright (portrait) timeline: px per second, from the whole day at a glance to minute by minute.
+const VZOOMS = [0.04, 0.12, 0.4, 1.2];
 const MOTION_SCALE = 30;
 
 function localMidnight(t: number) {
@@ -67,6 +74,9 @@ export default function PlaybackScreen() {
   const [showPip, setShowPip] = useState(true);
   const [sharing, setSharing] = useState(false);
   const pendingSeek = useRef<number | null>(anchor);
+  // After letting go of the timeline, the preview stays up until the full video has moved there.
+  const [holdAt, setHoldAt] = useState<number | null>(null);
+  const holdSince = useRef(0);
 
   const dayStart = localMidnight(scrubWall ?? wall);
   const dayEnd = Math.min(dayStart + 86400, now);
@@ -105,6 +115,16 @@ export default function PlaybackScreen() {
     queryFn: () => adapter!.listReview!({ cameras: [cameraId], after: dayStart, before: dayEnd, limit: 500 }),
     enabled: !!adapter?.listReview,
     staleTime: 60_000,
+  });
+
+  // Small previews to show while dragging (the day's, so scrubbing across the window has them).
+  const previews = useQuery({
+    queryKey: ['scrub-previews', params.systemId, cameraId, dayStart, dayEnd],
+    queryFn: () => adapter!.scrubPreviews!(cameraId, dayStart, dayEnd),
+    enabled: !!adapter?.scrubPreviews,
+    staleTime: 60_000,
+    // The hour being recorded gains pictures as it goes.
+    refetchInterval: dayEnd >= now - 60 ? 60_000 : false,
   });
 
   const motion = useQuery({
@@ -168,8 +188,18 @@ export default function PlaybackScreen() {
   useEffect(applyPendingSeek, [segQuery.data, segments, player, segmentsKnown]);
 
   useEventListener(player, 'timeUpdate', ({ currentTime }) => {
-    if (segments.length) setWall(playerToWall(segments, currentTime));
+    if (!segments.length) return;
+    const w = playerToWall(segments, currentTime);
+    setWall(w);
+    // The video is playing on from the new spot: it can take over from the preview.
+    if (holdAt != null && player.playing && Date.now() - holdSince.current > 400 && w > holdAt + 0.3) setHoldAt(null);
   });
+  useEffect(() => {
+    if (holdAt == null) return;
+    // Paused, the seeked frame shows quickly and nothing advances; otherwise a safety limit.
+    const t = setTimeout(() => setHoldAt(null), isPlaying ? HOLD_MAX_MS : 1200);
+    return () => clearTimeout(t);
+  }, [holdAt, isPlaying]);
 
   useEffect(() => {
     setPlayerRate(player, speed);
@@ -177,6 +207,10 @@ export default function PlaybackScreen() {
 
   const seekTo = (t: number) => {
     setScrubWall(null);
+    if (previews.data) {
+      holdSince.current = Date.now();
+      setHoldAt(t);
+    }
     if (streamMode) {
       setStreamStart(t);
       setStreamStopped(false);
@@ -306,11 +340,14 @@ export default function PlaybackScreen() {
   const loadingVideo =
     !streamMode && !loadFailed && !noRecordings && (playbackSource.isLoading || (!!source && playerStatus === 'loading'));
   const cantPlay = !!adapter && !adapter.playback;
+  // A picture of the moment while dragging, just after letting go, and while the video loads.
+  const previewAt = scrubWall ?? holdAt ?? (loadingVideo && previews.data ? wall : null);
   const retryLoad = () => {
     void segQuery.refetch();
     void playbackSource.refetch();
   };
-  const pipW = Math.min(150, width * 0.32);
+  // Upright, nearby cameras sit in a row under the video (the timeline's pictures are on the right).
+  const pipW = landscape ? Math.min(150, width * 0.32) : Math.min(120, (width - 32) / 3);
   const dayChips = (days.data ?? [dayKey(now)]).slice(0, 30);
 
   return (
@@ -328,6 +365,9 @@ export default function PlaybackScreen() {
             onPlaying={setStreamPlaying}
           />
         )}
+        {adapter && previewAt != null && !noRecordings && (
+          <ScrubPreview adapter={adapter} cameraId={cameraId} time={previewAt} previews={previews.data} />
+        )}
         {noRecordings && !loadFailed && (
           <View style={[StyleSheet.absoluteFill, styles.center]}>
             <T color="#fff" style={styles.overlayText}>
@@ -335,7 +375,7 @@ export default function PlaybackScreen() {
             </T>
           </View>
         )}
-        {loadingVideo && (
+        {loadingVideo && scrubWall == null && (
           <View style={[StyleSheet.absoluteFill, styles.center]} pointerEvents="none">
             <ActivityIndicator color="#fff" accessibilityLabel={t.viewing.playback.loadingRecording} />
           </View>
@@ -406,8 +446,8 @@ export default function PlaybackScreen() {
         </Pressable>
       </View>
 
-      {showPip && !streamMode && neighborIds.length > 0 && adapter && (
-        <View style={[styles.pips, { top: landscape ? insets.top + 56 : insets.top + 52 + width * (9 / 16) + 8 }]}>
+      {landscape && showPip && !streamMode && neighborIds.length > 0 && adapter && (
+        <View style={[styles.pips, { top: insets.top + 56 }]}>
           {neighborIds.map((id) => (
             <SyncedPip
               key={id}
@@ -426,7 +466,7 @@ export default function PlaybackScreen() {
         </View>
       )}
 
-      <View style={[styles.controls, { paddingBottom: insets.bottom + space.sm }]}>
+      <View style={[styles.controls, !landscape && styles.controlsUpright, { paddingBottom: insets.bottom + space.sm }]}>
         {nextStop && (
           <Pressable onPress={() => openCamera(nextStop.cameraId, nextStop.startTime - 3)} style={styles.nextStop}>
             <SymbolView name="figure.walk" tintColor="#fff" size={14} />
@@ -448,29 +488,33 @@ export default function PlaybackScreen() {
           })}
         </ScrollView>
 
-        <DayOverview
-          dayStart={dayStart}
-          dayEnd={dayStart + 86400}
-          time={shown}
-          segments={daySegs.data ?? []}
-          events={events}
-          window={[winStart, winEnd]}
-          onSeek={seekTo}
-        />
+        {landscape && (
+          <DayOverview
+            dayStart={dayStart}
+            dayEnd={dayStart + 86400}
+            time={shown}
+            segments={daySegs.data ?? []}
+            events={events}
+            window={[winStart, winEnd]}
+            onSeek={seekTo}
+          />
+        )}
 
-        <Timeline
-          width={width}
-          start={winStart}
-          end={winEnd}
-          time={wall}
-          segments={segments}
-          events={events}
-          motion={motion.data ?? []}
-          motionScaleSec={MOTION_SCALE}
-          pxPerSec={ZOOMS[zoom]}
-          onScrub={setScrubWall}
-          onSeek={seekTo}
-        />
+        {landscape && (
+          <Timeline
+            width={width}
+            start={winStart}
+            end={winEnd}
+            time={wall}
+            segments={segments}
+            events={events}
+            motion={motion.data ?? []}
+            motionScaleSec={MOTION_SCALE}
+            pxPerSec={ZOOMS[zoom]}
+            onScrub={setScrubWall}
+            onSeek={seekTo}
+          />
+        )}
 
         {labels.length > 0 && (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
@@ -479,6 +523,41 @@ export default function PlaybackScreen() {
               <Chip key={l} label={labelFor([l])} selected={labelFilter === l} onPress={() => setLabelFilter(labelFilter === l ? null : l)} />
             ))}
           </ScrollView>
+        )}
+
+        {!landscape && showPip && !streamMode && neighborIds.length > 0 && adapter && (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
+            {neighborIds.map((id) => (
+              <SyncedPip
+                key={id}
+                adapter={adapter}
+                cameraId={id}
+                name={nameOf(id)}
+                winStart={winStart}
+                winEnd={winEnd}
+                wall={wall}
+                playing={isPlaying}
+                rate={speed}
+                width={pipW}
+                onPress={() => openCamera(id, wall)}
+              />
+            ))}
+          </ScrollView>
+        )}
+
+        {!landscape && (
+          <VerticalTimeline
+            start={dayStart}
+            end={dayEnd}
+            time={wall}
+            shown={shown}
+            segments={daySegs.data ?? []}
+            events={events}
+            pxPerSec={VZOOMS[zoom]}
+            onScrub={setScrubWall}
+            onSeek={seekTo}
+            onSelect={(ev) => seekTo(ev.startTime - 3)}
+          />
         )}
 
         <View style={styles.buttons}>
@@ -585,6 +664,7 @@ const styles = StyleSheet.create({
   },
   liveDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: '#FF453A' },
   pips: { position: 'absolute', right: 10, gap: 8 },
+  controlsUpright: { flex: 1, marginTop: 0, paddingTop: space.sm },
   controls: { marginTop: 'auto', gap: space.sm, paddingTop: space.md, backgroundColor: 'rgba(10,10,12,0.92)' },
   nextStop: {
     flexDirection: 'row',

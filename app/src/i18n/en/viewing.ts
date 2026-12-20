@@ -87,6 +87,8 @@ const viewing = {
     dismiss: 'Dismiss',
     answer: 'Answer',
     seeWhatHappened: 'See what happened',
+    hangUp: 'Hang up',
+    fullScreen: 'Full screen',
   },
   // Timelapse (app/timelapse.tsx, timelapse player and scrubber)
   timelapse: {

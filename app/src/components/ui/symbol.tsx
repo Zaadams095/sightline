@@ -9,12 +9,14 @@ import { SymbolView as ExpoSymbolView, type AndroidSymbol, type SFSymbol, type S
  */
 export const MATERIAL: Partial<Record<SFSymbol, AndroidSymbol>> = {
   'arrow.counterclockwise': 'replay',
+  'arrow.up.left.and.arrow.down.right': 'open_in_full',
   'arrow.up.forward.square': 'open_in_new',
   'backward.end.fill': 'skip_previous',
   bell: 'notifications',
   'bell.fill': 'notifications_active',
   'bell.slash.fill': 'notifications_off',
   camera: 'photo_camera',
+  'car.fill': 'directions_car',
   'checkmark.circle.fill': 'check_circle',
   'checkmark.seal.fill': 'verified',
   'chevron.down': 'expand_more',
@@ -53,6 +55,8 @@ export const MATERIAL: Partial<Record<SFSymbol, AndroidSymbol>> = {
   'minus.magnifyingglass': 'zoom_out',
   'move.3d': 'open_with',
   'pause.fill': 'pause',
+  'pawprint.fill': 'pets',
+  'phone.down.fill': 'call_end',
   'play.circle.fill': 'play_circle',
   'play.fill': 'play_arrow',
   plus: 'add',

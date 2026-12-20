@@ -83,6 +83,8 @@ const viewing: typeof en = {
     dismiss: 'Ignorar',
     answer: 'Atender',
     seeWhatHappened: 'Ver o que aconteceu',
+    hangUp: 'Desligar',
+    fullScreen: 'Tela cheia',
   },
   timelapse: {
     last24h: 'Últimas 24 horas',

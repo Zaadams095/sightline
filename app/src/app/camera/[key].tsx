@@ -6,6 +6,7 @@ import { ActivityIndicator, FlatList, Pressable, StyleSheet, useWindowDimensions
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { SamplePill } from '@/components/demo-banner';
+import { FreshSnapshot } from '@/components/live/fresh-snapshot';
 import type { LiveState } from '@/components/live/live-player';
 import { defaultLiveQuality, LiveView, useLive } from '@/components/live/live-view';
 import { SymbolView } from '@/components/ui/symbol';
@@ -133,17 +134,9 @@ export default function CameraScreen() {
   };
 
   const videoH = landscape ? height : width / (camera?.aspect ?? 16 / 9);
-  // Show the frame the tile already had (instant, from memory), then a sharper one once loaded.
-  const poster = (
-    <Image
-      source={{ uri: adapter.snapshot(cameraId, { height: 720 }).uri }}
-      placeholder={tilePoster ? { uri: tilePoster, cacheKey: tilePoster } : undefined}
-      placeholderContentFit="contain"
-      style={StyleSheet.absoluteFill}
-      contentFit="contain"
-      transition={150}
-    />
-  );
+  // The frame the tile already had (instant, from memory), then the camera's current picture
+  // about once a second until the video starts.
+  const poster = <FreshSnapshot adapter={adapter} cameraId={cameraId} placeholder={tilePoster} />;
 
   return (
     <View style={styles.root}>

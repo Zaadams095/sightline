@@ -13,3 +13,9 @@ export function setPlayerRate(player: VideoPlayer, rate: number) {
 export function setPlayerMuted(player: VideoPlayer, muted: boolean) {
   player.muted = muted;
 }
+
+/** Fast, slightly imprecise seeks for a player that follows a finger on the timeline. */
+export function setScrubbingMode(player: VideoPlayer, on: boolean) {
+  player.seekTolerance = on ? { toleranceBefore: 0.5, toleranceAfter: 0.5 } : { toleranceBefore: 0, toleranceAfter: 0 };
+  player.scrubbingModeOptions = { scrubbingModeEnabled: on };
+}
