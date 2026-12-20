@@ -13,6 +13,7 @@ import type { Strings } from '@/i18n';
 import { useT } from '@/i18n/use-t';
 import { useApp, type CameraAlertRule } from '@/state/store';
 import { useFeatureSupport } from '@/systems/caps';
+import { isGuest } from '@/systems/hub';
 import { useAllCameras } from '@/systems/registry';
 import { labelFor } from '@/util/format';
 import type { Camera, Severity } from '@/systems/types';
@@ -34,6 +35,10 @@ export default function AlertSettings() {
   const hasFamiliar = useFamiliar((s) => s.settings.enabled && s.identities.some((i) => !i.ignored && !!i.name));
   // Instant push needs a paired Sightline Hub (or the older stand-alone alerts container).
   const instantReady = useApp((s) => s.systems.some((x) => x.kind === 'hub') || !!s.alerts.bridge);
+  // Someone who only has shared cameras doesn't set up Instant Alerts.
+  const guestOnly = useApp((s) => s.systems.length > 0 && s.systems.every(isGuest));
+  const nav = t.home.nav;
+  const L = t.home.settings;
   const [open, setOpen] = useState<string | null>(null);
   const [testMsg, setTestMsg] = useState<string | null>(null);
 
@@ -60,6 +65,16 @@ export default function AlertSettings() {
           />
         </View>
         {!instantReady && <Row label={a.setUpHub} detail={a.setUpHubDetail} onPress={() => router.push('/settings/bridge')} last />}
+      </Section>
+
+      <Section>
+        <Row
+          label={nav.homeAway}
+          detail={alerts.presence.enabled ? (alerts.presence.atHome ? L.homeOnly : L.awayAll) : undefined}
+          onPress={() => router.push('/settings/home-away')}
+        />
+        <Row label={nav.peopleVehicles} onPress={() => router.push('/people')} last={!instantReady || guestOnly} />
+        {instantReady && !guestOnly && <Row label={nav.instantAlerts} onPress={() => router.push('/settings/bridge')} last />}
       </Section>
 
       <SnoozedSection entries={entries} />

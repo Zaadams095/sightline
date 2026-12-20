@@ -1,8 +1,11 @@
 import * as LocalAuthentication from 'expo-local-authentication';
+import { router } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { Button, Chip, Field, Screen, Section, T, ToggleRow } from '@/components/ui/primitives';
+import { Button, Chip, Field, Row, Screen, Section, T, ToggleRow } from '@/components/ui/primitives';
+import { PRIVACY_URL } from '@/config';
 import { tr } from '@/i18n';
 import { useT } from '@/i18n/use-t';
 import { clearPin, hasPin, setPin } from '@/security/pin';
@@ -19,7 +22,8 @@ const RELOCK = [
 
 export default function SecuritySettings() {
   const p = usePalette();
-  const st = useT().settings.security;
+  const t = useT();
+  const st = t.settings.security;
   const security = useApp((s) => s.security);
   const set = useApp((s) => s.setSecurity);
   const [biometricName, setBiometricName] = useState('Face ID');
@@ -116,6 +120,12 @@ export default function SecuritySettings() {
           </View>
         </>
       )}
+
+      {/* Crash data and the privacy policy moved here from the Settings list. */}
+      <Section>
+        <Row label={t.home.settings.crashData} onPress={() => router.push('/settings/crash-data')} />
+        <Row label={t.home.settings.privacyPolicy} onPress={() => void WebBrowser.openBrowserAsync(PRIVACY_URL)} last />
+      </Section>
     </Screen>
   );
 }

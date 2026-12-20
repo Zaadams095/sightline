@@ -126,6 +126,7 @@ export default function RootLayout() {
                 <Stack.Screen name="settings/security" options={{ title: t.home.nav.privacyLock }} />
                 <Stack.Screen name="settings/sharing" options={{ title: t.home.nav.sharing }} />
                 <Stack.Screen name="settings/backup" options={{ title: t.home.nav.backup }} />
+                <Stack.Screen name="settings/account" options={{ title: t.auth.account }} />
                 <Stack.Screen name="settings/learned" options={{ title: t.home.nav.learned }} />
                 <Stack.Screen name="settings/checkins" options={{ title: t.home.nav.checkins }} />
                 <Stack.Screen name="settings/checkin" options={{ title: t.home.nav.checkin }} />

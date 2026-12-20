@@ -32,6 +32,7 @@ const INSTALL_GUIDE = 'https://github.com/Zaadams095/sightline/blob/main/bridge/
 
 /** Share access to cameras through a Sightline Hub (docs/PLATFORM.md §5). */
 export default function SharingScreen() {
+  const t = useT();
   const systems = useApp((s) => s.systems);
   const hubs = systems.filter((s) => s.kind === 'hub');
   const sharable = hubs.filter(canShare);
@@ -50,6 +51,11 @@ export default function SharingScreen() {
         </View>
       )}
       <HubSharing key={hub.id} hub={hub} />
+      <Section title="Apple TV">
+        <T muted style={{ padding: space.lg }}>
+          {t.home.settings.appleTvDetail}
+        </T>
+      </Section>
     </Screen>
   );
 }

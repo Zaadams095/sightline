@@ -21,7 +21,8 @@ const INSTALL_GUIDE = 'https://github.com/Zaadams095/sightline/blob/main/bridge/
  * one (the only place the word "WireGuard" shows up).
  */
 export default function AwayFromHome() {
-  const v = useT().settings.vpn;
+  const t = useT();
+  const v = t.settings.vpn;
   const systems = useApp((s) => s.systems);
   const hubs = systems.filter((s) => s.kind === 'hub');
   const remoteHubs = hubs.filter((s) => !!s.extra?.remoteUrl);
@@ -57,6 +58,10 @@ export default function AwayFromHome() {
       </Section>
 
       <OwnVpn />
+
+      <Section>
+        <Row label={t.home.nav.connectionCheck} onPress={() => router.push('/settings/diagnostics')} last />
+      </Section>
     </Screen>
   );
 }

@@ -10,7 +10,7 @@ const home = {
     alerts: 'Alerts',
     awayFromHome: 'Away from home',
     recorderOrCamera: 'Recorder or camera',
-    camerasOrder: 'Cameras & order',
+    camerasOrder: 'Cameras & layout',
     gridLayouts: 'Grid layouts',
     cameraGroups: 'Camera groups',
     instantAlerts: 'Instant Alerts',
@@ -200,6 +200,8 @@ const home = {
   // Settings tab
   settings: {
     systems: 'Systems',
+    cameras: 'Cameras',
+    you: 'You',
     demoDetail: 'Built-in sample video, not a real camera',
     addSystem: 'Add a recorder or camera',
     sampleCameras: 'Sample cameras',

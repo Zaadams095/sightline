@@ -1,4 +1,5 @@
 import { useClerk, useUser } from '@clerk/expo';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Alert } from 'react-native';
 
@@ -7,6 +8,23 @@ import { showActionSheet } from '@/components/ui/action-sheet';
 import { Row, Section } from '@/components/ui/primitives';
 import { useT } from '@/i18n/use-t';
 import { useApp } from '@/state/store';
+
+/** The Account row in Settings: who is signed in, opening Settings → Account. Nothing when accounts are off. */
+export function AccountRow() {
+  return accountsEnabled ? <SignedInRow /> : null;
+}
+
+function SignedInRow() {
+  const t = useT();
+  const { user } = useUser();
+  return (
+    <Row
+      label={t.auth.account}
+      detail={user?.primaryEmailAddress?.emailAddress ?? user?.fullName ?? undefined}
+      onPress={() => router.push('/settings/account')}
+    />
+  );
+}
 
 /** Settings → Account: who is signed in, Sign out and Delete account. Nothing when accounts are off. */
 export function AccountSection() {

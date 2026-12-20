@@ -141,6 +141,11 @@ export default function ReviewScreen() {
         <AskBar />
         {modeTabs}
         {mode === 'search' ? <SearchPanel /> : <SavedPanel />}
+        {mode === 'saved' && systems.length > 0 && (
+          <View style={{ paddingHorizontal: space.lg }}>
+            <Button title={t.home.nav.export} kind="secondary" onPress={() => router.push('/export')} />
+          </View>
+        )}
       </ScrollView>
     );
   }

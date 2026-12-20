@@ -1,15 +1,21 @@
-import { StyleSheet, Switch, View } from 'react-native';
+import { router } from 'expo-router';
+import { Platform, StyleSheet, Switch, useWindowDimensions, View } from 'react-native';
 
-import { IconButton, Screen, Section, T } from '@/components/ui/primitives';
+import { IconButton, Row, Screen, Section, T } from '@/components/ui/primitives';
 import { useT } from '@/i18n/use-t';
 import { useApp } from '@/state/store';
 import { useAllCameras } from '@/systems/registry';
 import { space } from '@/theme/tokens';
 import { usePalette } from '@/theme/use-palette';
 
+/** Settings → Cameras & layout: order and hide cameras, then groups (and grids and wall display on a big screen). */
 export default function CameraOrder() {
   const p = usePalette();
   const t = useT();
+  const nav = t.home.nav;
+  const { width } = useWindowDimensions();
+  // Custom grid layouts only matter on a big screen (same rule as the Live tab).
+  const tablet = (Platform.OS === 'ios' && Platform.isPad) || width >= 700;
   const { entries } = useAllCameras({ includeHidden: true });
   const hidden = useApp((s) => s.hidden);
   const toggleHidden = useApp((s) => s.toggleHidden);
@@ -42,6 +48,12 @@ export default function CameraOrder() {
             />
           </View>
         ))}
+      </Section>
+
+      <Section>
+        <Row label={nav.cameraGroups} onPress={() => router.push('/settings/groups')} last={!tablet} />
+        {tablet && <Row label={nav.gridLayouts} onPress={() => router.push('/settings/grid')} />}
+        {tablet && <Row label={nav.wallDisplay} onPress={() => router.push('/settings/wall')} last />}
       </Section>
     </Screen>
   );

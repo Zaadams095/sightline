@@ -9,7 +9,7 @@ const home: typeof en = {
     alerts: 'Meldungen',
     awayFromHome: 'Unterwegs',
     recorderOrCamera: 'Rekorder oder Kamera',
-    camerasOrder: 'Kameras & Reihenfolge',
+    camerasOrder: 'Kameras & Layout',
     gridLayouts: 'Raster-Layouts',
     cameraGroups: 'Kameragruppen',
     instantAlerts: 'Sofort-Meldungen',
@@ -187,6 +187,8 @@ const home: typeof en = {
   },
   settings: {
     systems: 'Systeme',
+    cameras: 'Kameras',
+    you: 'Du',
     demoDetail: 'Eingebautes Beispielvideo, keine echte Kamera',
     addSystem: 'Rekorder oder Kamera hinzufügen',
     sampleCameras: 'Beispielkameras',
