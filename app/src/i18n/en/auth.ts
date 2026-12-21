@@ -27,6 +27,8 @@ const auth = {
   legalAnd: ' and ',
   privacy: 'Privacy Policy',
   legalAfter: '.',
+  notSetUpTitle: 'Sign-in isn’t available',
+  notSetUpBody: 'This copy of Sightline can’t sign you in. Update the app from the App Store, or contact support.',
   account: 'Account',
   signOut: 'Sign out',
   signOutConfirm: 'Sign out of Sightline?',

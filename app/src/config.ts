@@ -28,7 +28,7 @@ export const TERMS_URL = 'https://zaadams095.github.io/sightline-site/terms.html
 /**
  * Clerk publishable key (public by design; it identifies the Clerk app, it is not a secret).
  * Set EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY in app/.env.local for local runs and in the EAS
- * "production" environment for builds and updates. Until it is set, sign-in is skipped and
- * the app works as before.
+ * "production" environment for builds and updates. Sign-in is required: without the key the app
+ * shows only a "Sign-in isn’t available" screen, and app.config.js stops EAS builds that lack it.
  */
 export const CLERK_PUBLISHABLE_KEY = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY ?? '';

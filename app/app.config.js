@@ -10,6 +10,11 @@ const fs = require('fs');
 const path = require('path');
 
 module.exports = ({ config }) => {
+  // Sign-in is required, so a build without the Clerk key would open to a dead end. Stop the EAS
+  // build here instead of spending a build on it. (The GitHub compile checks don't set EAS_BUILD.)
+  if (process.env.EAS_BUILD && !process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY) {
+    throw new Error('EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY is not set for this EAS environment. Add it in EAS (expo.dev → Environment variables) before building.');
+  }
   const fromEnv = process.env.GOOGLE_SERVICES_JSON;
   const local = path.join(__dirname, 'google-services.json');
   const googleServicesFile = fromEnv && fs.existsSync(fromEnv) ? fromEnv : fs.existsSync(local) ? './google-services.json' : undefined;

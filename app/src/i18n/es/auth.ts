@@ -28,6 +28,8 @@ const auth: typeof en = {
   legalAnd: ' y la ',
   privacy: 'Política de privacidad',
   legalAfter: '.',
+  notSetUpTitle: 'No se puede iniciar sesión',
+  notSetUpBody: 'Esta copia de Sightline no puede iniciar tu sesión. Actualiza la app desde la App Store o contacta con soporte.',
   account: 'Cuenta',
   signOut: 'Cerrar sesión',
   signOutConfirm: '¿Cerrar sesión en Sightline?',

@@ -5,10 +5,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AccountRow } from '@/auth/account-section';
 import { confirmRemoveDemo, offerSampleAlert } from '@/components/demo-banner';
-import { Row, Screen, Section, StatusDot, T } from '@/components/ui/primitives';
+import { Row, Screen, Section, StatusDot, T, ToggleRow } from '@/components/ui/primitives';
 import { SUPPORT_URL } from '@/config';
 import { useT } from '@/i18n/use-t';
 import { useLinks } from '@/net/connection';
+import { useAppLockToggle, useBiometricName } from '@/security/use-app-lock';
 import { useApp } from '@/state/store';
 import { startDemo, useDemoActive } from '@/systems/demo/session';
 import { canShare, isGuest } from '@/systems/hub';
@@ -39,6 +40,8 @@ export default function SettingsScreen() {
   const sharable = systems.some(canShare);
   const shared = systems.find((s) => sharedDetail(s));
   const demoActive = useDemoActive();
+  const biometricName = useBiometricName();
+  const [lockOn, setLock] = useAppLockToggle();
 
   return (
     <Screen style={{ paddingTop: insets.top + space.sm }}>
@@ -90,6 +93,8 @@ export default function SettingsScreen() {
 
       <Section title={L.you}>
         <AccountRow />
+        {/* The app lock right here; how it unlocks and when it locks again are in Privacy & lock. */}
+        <ToggleRow label={L.lockWith(biometricName)} detail={L.lockWithDetail} value={lockOn} onChange={(v) => void setLock(v)} />
         <Row label={nav.privacyLock} onPress={() => router.push('/settings/security')} />
         <Row label={nav.backup} onPress={() => router.push('/settings/backup')} />
         <Row label={t.common.appearance.title} onPress={() => router.push('/settings/appearance')} last />

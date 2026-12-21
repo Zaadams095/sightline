@@ -28,6 +28,8 @@ const auth: typeof en = {
   legalAnd: ' et la ',
   privacy: 'Politique de confidentialité',
   legalAfter: '.',
+  notSetUpTitle: 'Connexion indisponible',
+  notSetUpBody: 'Cette version de Sightline ne peut pas vous connecter. Mettez l’app à jour depuis l’App Store ou contactez l’assistance.',
   account: 'Compte',
   signOut: 'Se déconnecter',
   signOutConfirm: 'Se déconnecter de Sightline ?',

@@ -28,6 +28,8 @@ const auth: typeof en = {
   legalAnd: ' e a ',
   privacy: 'Política de Privacidade',
   legalAfter: '.',
+  notSetUpTitle: 'Não é possível entrar',
+  notSetUpBody: 'Esta cópia do Sightline não consegue fazer seu login. Atualize o app pela App Store ou fale com o suporte.',
   account: 'Conta',
   signOut: 'Sair',
   signOutConfirm: 'Sair do Sightline?',

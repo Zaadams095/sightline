@@ -28,6 +28,8 @@ const auth: typeof en = {
   legalAnd: ' und der ',
   privacy: 'Datenschutzerklärung',
   legalAfter: ' zu.',
+  notSetUpTitle: 'Anmeldung nicht verfügbar',
+  notSetUpBody: 'Diese Version von Sightline kann dich nicht anmelden. Aktualisiere die App im App Store oder wende dich an den Support.',
   account: 'Konto',
   signOut: 'Abmelden',
   signOutConfirm: 'Von Sightline abmelden?',

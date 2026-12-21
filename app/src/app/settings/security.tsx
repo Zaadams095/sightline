@@ -1,4 +1,3 @@
-import * as LocalAuthentication from 'expo-local-authentication';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useState } from 'react';
@@ -9,6 +8,7 @@ import { PRIVACY_URL } from '@/config';
 import { tr } from '@/i18n';
 import { useT } from '@/i18n/use-t';
 import { clearPin, hasPin, setPin } from '@/security/pin';
+import { useAppLockToggle, useBiometricName } from '@/security/use-app-lock';
 import { useApp } from '@/state/store';
 import { space } from '@/theme/tokens';
 import { usePalette } from '@/theme/use-palette';
@@ -26,24 +26,15 @@ export default function SecuritySettings() {
   const st = t.settings.security;
   const security = useApp((s) => s.security);
   const set = useApp((s) => s.setSecurity);
-  const [biometricName, setBiometricName] = useState('Face ID');
+  const biometricName = useBiometricName();
+  const [, enable] = useAppLockToggle();
   const [pinSet, setPinSet] = useState(false);
   const [newPin, setNewPin] = useState('');
   const [msg, setMsg] = useState<string | null>(null);
 
   useEffect(() => {
     void hasPin().then(setPinSet);
-    void LocalAuthentication.supportedAuthenticationTypesAsync().then((types) => {
-      if (!types.includes(LocalAuthentication.AuthenticationType.FACIAL_RECOGNITION)) setBiometricName('Touch ID');
-    });
   }, []);
-
-  const enable = async (on: boolean) => {
-    if (!on) return set({ lockEnabled: false });
-    // Confirm the user can actually unlock before turning the lock on.
-    const res = await LocalAuthentication.authenticateAsync({ promptMessage: st.turnOnPrompt });
-    if (res.success) set({ lockEnabled: true });
-  };
 
   const savePin = async () => {
     if (!/^\d{6}$/.test(newPin)) return setMsg(st.pinDigits);
