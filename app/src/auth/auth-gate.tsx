@@ -3,6 +3,7 @@ import { tokenCache } from '@clerk/expo/token-cache';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
+import Animated, { FadeIn } from 'react-native-reanimated';
 
 import { SignInScreen } from '@/auth/sign-in-screen';
 import { T } from '@/components/ui/primitives';
@@ -59,7 +60,15 @@ function Gate({ app }: { app: (intro: boolean) => ReactNode }) {
     if (!graceOver) return null; // the launch screen stays up meanwhile
     return <SignInShown onShown={() => setSawSignIn(true)} />;
   }
-  if (isSignedIn) return <>{app(!sawSignIn)}</>;
+  if (isSignedIn) {
+    if (!sawSignIn) return <>{app(true)}</>;
+    // Straight from the sign-in screen: the app fades in over it rather than cutting.
+    return (
+      <Animated.View entering={FadeIn.duration(360)} style={styles.fill}>
+        {app(false)}
+      </Animated.View>
+    );
+  }
   return <SignInShown onShown={() => setSawSignIn(true)} />;
 }
 
@@ -93,4 +102,5 @@ function NotSetUp() {
 const styles = StyleSheet.create({
   notSetUp: { alignItems: 'center', justifyContent: 'center', gap: space.md, paddingHorizontal: space.xl },
   center: { textAlign: 'center' },
+  fill: { flex: 1 },
 });

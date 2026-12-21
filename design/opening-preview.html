@@ -5,15 +5,20 @@
   body { margin: 0; min-height: 100vh; display: flex; gap: 32px; align-items: flex-start; justify-content: center; padding: 32px;
          background: #1b1d24; color: #e8e9ee; font: 14px -apple-system, system-ui, sans-serif; }
   .phone { position: relative; width: 390px; height: 844px; border-radius: 48px; overflow: hidden; box-shadow: 0 0 0 10px #000, 0 20px 60px rgba(0,0,0,.6); }
-  .screen { position: absolute; inset: 0; background: var(--bg); }
+  .screen { position: absolute; inset: 0; background: #080A14; display: flex; flex-direction: column; }
+  .hero { position: relative; flex: 1; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 16px; padding: 83px 16px 60px; }
+  .slot { width: 96px; height: 96px; position: relative; flex: none; }
+  .sheet { margin-top: -28px; border-radius: 28px 28px 0 0; border-top: 1px solid var(--border); background: var(--bg); padding: 28px 16px 50px; display: flex; flex-direction: column; gap: 16px; position: relative; }
+  [hidden] { display: none !important; }
+  .buttons { display: flex; flex-direction: column; gap: 12px; }
+  .err { display: flex; gap: 6px; color: #FF5A5F; font-size: 15px; align-items: flex-start; } .err::before { content: '!'; flex: none; width: 18px; height: 18px; border-radius: 9px; background: #FF5A5F; color: #fff; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .ok { font-size: 22px; } .bad { border-color: #FF5A5F !important; }
   .layer { position: absolute; inset: 0; }
   .abs { position: absolute; }
   .tile { background: #15133A; border: 1px solid rgba(185,139,255,0.35); }
-  .name { position: absolute; left: 16px; right: 16px; text-align: center; color: var(--text); }
+  .name { position: relative; text-align: center; color: #F6F4FF; }
   .name h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
-  .name p { margin: 6px 0 0; color: var(--muted); font-size: 16px; }
-  .form { position: absolute; left: 16px; right: 16px; display: flex; flex-direction: column; gap: 16px; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .name p { margin: 4px 0 0; color: #F6F4FF; opacity: 0.72; font-size: 17px; }
   .btn { min-height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px; }
   .apple { background: var(--text); color: var(--bg); } .google { background: var(--raised); color: var(--text); border: 1px solid var(--border); }
   .primary { background: #7C5CFF; color: #fff; }
@@ -28,13 +33,42 @@
 <body>
 <div class="phone dark" id="phone">
   <div class="screen">
-    <div class="name" id="name" style="top:195px"><h1>Sightline</h1><p>Sign in to see your cameras.</p></div>
-    <div class="form" id="form" style="top:275px">
-      <div class="card">
+    <div class="hero">
+      <svg class="layer" viewBox="0 0 390 540" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="dawn" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7B4DFF" stop-opacity="0.75"/>
+      <stop offset="0.45" stop-color="#5B3DFF" stop-opacity="0.32"/><stop offset="1" stop-color="#5B3DFF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ground" x1="0" y1="210" x2="0" y2="540" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1D1844"/>
+      <stop offset="0.35" stop-color="#0C0D1F"/><stop offset="1" stop-color="#080A14"/></linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="390" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0.05" stop-color="#B98BFF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#B98BFF"/><stop offset="0.95" stop-color="#B98BFF" stop-opacity="0"/></linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="390" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0.3" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.85"/><stop offset="0.7" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="-390" y="-540" width="1170" height="1620" fill="#080A14"/>
+  <circle cx="34" cy="62" r="1.1" fill="#F6F4FF" opacity="0.55"/><circle cx="72" cy="128" r="0.8" fill="#F6F4FF" opacity="0.35"/><circle cx="108" cy="38" r="0.9" fill="#F6F4FF" opacity="0.45"/><circle cx="146" cy="96" r="1.2" fill="#F6F4FF" opacity="0.3"/><circle cx="188" cy="24" r="0.7" fill="#F6F4FF" opacity="0.5"/><circle cx="226" cy="74" r="1" fill="#F6F4FF" opacity="0.4"/><circle cx="262" cy="132" r="0.8" fill="#F6F4FF" opacity="0.3"/><circle cx="300" cy="46" r="1.2" fill="#F6F4FF" opacity="0.55"/><circle cx="336" cy="104" r="0.9" fill="#F6F4FF" opacity="0.4"/><circle cx="362" cy="30" r="0.7" fill="#F6F4FF" opacity="0.35"/><circle cx="18" cy="168" r="0.8" fill="#F6F4FF" opacity="0.25"/><circle cx="372" cy="176" r="0.9" fill="#F6F4FF" opacity="0.25"/><circle cx="128" cy="160" r="0.6" fill="#F6F4FF" opacity="0.25"/><circle cx="244" cy="170" r="0.6" fill="#F6F4FF" opacity="0.2"/>
+  <ellipse cx="195" cy="216" rx="304" ry="150" fill="url(#dawn)"/>
+  <circle cx="195" cy="850" r="640" fill="url(#ground)"/>
+  <circle cx="195" cy="850" r="640" fill="none" stroke="url(#rim)" stroke-width="2"/>
+  <circle cx="195" cy="850" r="639.5" fill="none" stroke="url(#shine)" stroke-width="1"/>
+</svg>
+      <div class="slot" id="slot"></div>
+      <div class="name" id="name"><h1>Sightline</h1><p>Sign in to see your cameras.</p></div>
+    </div>
+    <div class="sheet" id="form">
+      <div class="buttons" id="buttons">
         <div class="btn apple"> Continue with Apple</div><div class="btn google">G&nbsp; Continue with Google</div>
-        <div class="or">or</div>
-        <div style="color:var(--muted);font-size:13px;font-weight:600">Email</div><div class="input">you@example.com</div>
-        <div class="btn primary">Email me a code</div><div class="small">No password needed. We’ll email you a 6-digit code.</div>
+        <div class="btn google">✉&nbsp; Continue with email</div>
+      </div>
+      <div class="buttons" id="email" hidden>
+        <div style="color:var(--muted);font-size:13px;font-weight:600">Email</div><div class="input bad" style="color:var(--text)">zach@gmail</div>
+        <div class="err">That email doesn’t look right</div>
+        <div class="btn primary">Email me a code</div>
+      </div>
+      <div class="buttons" id="code" hidden>
+        <div style="font-weight:700;font-size:20px;color:var(--text)">Check your email</div>
+        <div class="input" style="justify-content:center;letter-spacing:8px;color:var(--text)">482913</div>
+        <div class="btn primary ok">✓</div>
       </div>
       <div class="small">By continuing, you confirm you’re 13 or older and agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</div>
     </div>
@@ -63,12 +97,13 @@
   <h2>Sign-in opening</h2>
   <p>Runs the app's own timing code (<code>opening-timeline.ts</code>, <code>opening-frame.ts</code>) and traced shapes (<code>mark-geometry.ts</code>). Total: <b>2260 ms</b>. <span id="clock"></span></p>
   <button id="play">Replay</button><button id="slow">Replay at ¼ speed</button><button id="theme">Light / dark</button>
+  <br>Sheet: <button data-show="buttons">Buttons</button><button data-show="email">Email error</button><button data-show="code">Code ✓</button>
   <label><input type="checkbox" id="reduce"> Reduce Motion (skips straight to the final layout)</label>
   <label>Scrub: <input type="range" id="scrub" min="0" max="2260" value="0" style="width:260px"></label>
   <h3>Differences from the app</h3>
   <ul>
     <li>The phone is an iPhone 390 × 844 pt with a 59 pt top inset; the splash centre and the tile position follow the app's formulas for that size. Android uses a 288 pt splash.</li>
-    <li>The form below the logo is a static HTML copy for timing only. The real form uses the app's components, the chosen accent colour and text size.</li>
+    <li>The sheet is a static HTML copy for timing and look only. The real form uses the app's components, the chosen accent colour and text size.</li>
     <li>The browser draws SVG and the launch image with its own antialiasing, so the handoff (launch image → shapes, first 60 ms) may look slightly different from the phone.</li>
     <li>Frames run on <code>requestAnimationFrame</code>; on the phone they run on the UI thread through Reanimated.</li>
   </ul>
@@ -222,13 +257,16 @@ function openingFrame(ms        )               {
 }
 
 const S = 300, W = 390, H = 844, TOP = 59;
-const rest = { x: W / 2, y: TOP + 24 + REST_TILE / 2 };
-const left = (W - S) / 2, top = (H - S) / 2, restScale = REST_MARK / S;
+// Measured from the laid-out slot, as the app measures its tile.
+const slotBox = () => { const a = $('slot').getBoundingClientRect(), b = $('phone').getBoundingClientRect(); return { x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2 }; };
 const $ = (id) => document.getElementById(id);
+let rest = slotBox();
+const left = (W - S) / 2, top = (H - S) / 2, restScale = REST_MARK / S;
 const u = (v) => (v * S) / 64;
 const lensPivot = u(32) + 'px ' + u(29.05) + 'px', housePivot = u(32) + 'px ' + u(41.5) + 'px';
 Object.assign($('mark').style, { left: left + 'px', top: top + 'px', width: S + 'px', height: S + 'px' });
-Object.assign($('badge').style, { left: rest.x - REST_TILE / 2 + 'px', top: rest.y - REST_TILE / 2 + 'px', width: REST_TILE + 'px', height: REST_TILE + 'px', borderRadius: REST_TILE_RADIUS + 'px' });
+const placeBadge = () => Object.assign($('badge').style, { left: rest.x - REST_TILE / 2 + 'px', top: rest.y - REST_TILE / 2 + 'px', width: REST_TILE + 'px', height: REST_TILE + 'px', borderRadius: REST_TILE_RADIUS + 'px' });
+placeBadge();
 for (const id of ['p-beam', 'p-blades', 'p-lid']) $(id).style.transformOrigin = lensPivot;
 $('p-house').style.transformOrigin = housePivot;
 const show = (el, o) => { el.style.opacity = o; el.style.display = o > 0 ? '' : 'none'; };
@@ -244,7 +282,7 @@ function render(ms) {
   $('p-blades').style.transform = 'rotate(' + f.bladesDeg + 'deg)';
   show($('p-lid'), f.lid > 0 ? 1 : 0); $('p-lid').style.transform = 'scale(' + f.lid + ')';
   $('name').style.opacity = f.name; $('name').style.transform = 'translateY(' + OPENING.name.rise * (1 - f.name) + 'px)';
-  $('form').style.opacity = f.form; $('form').style.transform = 'translateY(' + OPENING.form.rise * (1 - f.form) + 'px)';
+  $('form').style.opacity = f.form; $('form').style.transform = 'translateY(' + 56 * (1 - f.form) + 'px)';
   $('clock').textContent = Math.round(ms) + ' ms';
   $('scrub').value = ms;
 }
@@ -261,6 +299,10 @@ function play(speed) {
 $('play').onclick = () => play(1);
 $('slow').onclick = () => play(0.25);
 $('theme').onclick = () => { const p = $('phone'); p.classList.toggle('dark'); p.classList.toggle('light'); };
+for (const b of document.querySelectorAll('[data-show]')) b.onclick = () => {
+  for (const id of ['buttons', 'email', 'code']) $(id).hidden = id !== b.dataset.show;
+  rest = slotBox(); placeBadge(); render(OPENING_TOTAL);
+};
 $('scrub').oninput = (e) => { cancelAnimationFrame(raf); render(Number(e.target.value)); };
 $('raster').complete ? play(1) : $('raster').addEventListener('load', () => play(1));
 window.preview = { render, play };

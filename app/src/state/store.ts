@@ -138,6 +138,8 @@ export interface SecuritySettings {
   hideAppSwitcherPreview: boolean;
 }
 
+export type SignInMethod = 'apple' | 'google' | 'email';
+
 interface AppState {
   onboarded: boolean;
   /**
@@ -146,6 +148,9 @@ interface AppState {
    */
   signedInBefore: boolean;
   setSignedInBefore(v: boolean): void;
+  /** How this phone last signed in, for the "Last used" badge on the sign-in screen. */
+  lastSignIn: SignInMethod | null;
+  setLastSignIn(v: SignInMethod): void;
   systems: SystemConfig[];
   appearance: Appearance;
   /** Phone stack: ordered camera keys; missing cameras are appended. */
@@ -203,6 +208,7 @@ export const useApp = create<AppState>()(
     (set) => ({
       onboarded: false,
       signedInBefore: false,
+      lastSignIn: null,
       systems: [],
       appearance: DEFAULT_APPEARANCE,
       phoneOrder: [],
@@ -235,6 +241,7 @@ export const useApp = create<AppState>()(
 
       setOnboarded: (onboarded) => set({ onboarded }),
       setSignedInBefore: (signedInBefore) => set({ signedInBefore }),
+      setLastSignIn: (lastSignIn) => set({ lastSignIn }),
       upsertSystem: (s) =>
         set((st) => ({ systems: [...st.systems.filter((x) => x.id !== s.id), s] })),
       removeSystem: (id) => set((st) => ({ systems: st.systems.filter((x) => x.id !== id) })),

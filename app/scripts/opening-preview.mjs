@@ -18,6 +18,7 @@ const out = path.join(app, '..', 'design', 'opening-preview.html');
 
 const geo = await import(pathToFileURL(path.join(brand, 'mark-geometry.ts')).href);
 const timeline = await import(pathToFileURL(path.join(brand, 'opening-timeline.ts')).href);
+const heroGeo = await import(pathToFileURL(path.join(brand, 'hero-geometry.ts')).href);
 const tokens = fs.readFileSync(path.join(app, 'src/theme/tokens.ts'), 'utf8');
 
 /** BRAND / THIRD_PARTY colours, read from the theme file (it imports app code, so not imported here). */
@@ -73,6 +74,27 @@ const PARTS = {
   ),
 };
 
+// Same scene as src/auth/sign-in-hero-art.tsx.
+const { HERO, HERO_CY, HERO_STARS } = heroGeo;
+const HERO_SVG = `<svg class="layer" viewBox="0 0 ${HERO.W} ${HERO.H}" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="dawn" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${BRAND.beam}" stop-opacity="0.75"/>
+      <stop offset="0.45" stop-color="${BRAND.glow}" stop-opacity="0.32"/><stop offset="1" stop-color="${BRAND.glow}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ground" x1="0" y1="${HERO.HORIZON}" x2="0" y2="${HERO.H}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${BRAND.lensBarrel}"/>
+      <stop offset="0.35" stop-color="${BRAND.lensBody}"/><stop offset="1" stop-color="${BRAND.night}"/></linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="${HERO.W}" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0.05" stop-color="${BRAND.rim}" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="${BRAND.rim}"/><stop offset="0.95" stop-color="${BRAND.rim}" stop-opacity="0"/></linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="${HERO.W}" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0.3" stop-color="${BRAND.glint}" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="${BRAND.glint}" stop-opacity="0.85"/><stop offset="0.7" stop-color="${BRAND.glint}" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="-${HERO.W}" y="-${HERO.H}" width="${HERO.W * 3}" height="${HERO.H * 3}" fill="${BRAND.night}"/>
+  ${HERO_STARS.map(([x, y, r, o]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${BRAND.house}" opacity="${o}"/>`).join('')}
+  <ellipse cx="${HERO.W / 2}" cy="${HERO.HORIZON - HERO.dawn.lift}" rx="${HERO.dawn.rx}" ry="${HERO.dawn.ry}" fill="url(#dawn)"/>
+  <circle cx="${HERO.W / 2}" cy="${HERO_CY}" r="${HERO.R}" fill="url(#ground)"/>
+  <circle cx="${HERO.W / 2}" cy="${HERO_CY}" r="${HERO.R}" fill="none" stroke="url(#rim)" stroke-width="2"/>
+  <circle cx="${HERO.W / 2}" cy="${HERO_CY}" r="${HERO.R - 0.5}" fill="none" stroke="url(#shine)" stroke-width="1"/>
+</svg>`;
+
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Sightline — sign-in opening preview</title>
 <style>
@@ -80,15 +102,20 @@ const html = `<!doctype html>
   body { margin: 0; min-height: 100vh; display: flex; gap: 32px; align-items: flex-start; justify-content: center; padding: 32px;
          background: #1b1d24; color: #e8e9ee; font: 14px -apple-system, system-ui, sans-serif; }
   .phone { position: relative; width: 390px; height: 844px; border-radius: 48px; overflow: hidden; box-shadow: 0 0 0 10px #000, 0 20px 60px rgba(0,0,0,.6); }
-  .screen { position: absolute; inset: 0; background: var(--bg); }
+  .screen { position: absolute; inset: 0; background: ${BRAND.night}; display: flex; flex-direction: column; }
+  .hero { position: relative; flex: 1; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 16px; padding: 83px 16px 60px; }
+  .slot { width: ${timeline.REST_TILE}px; height: ${timeline.REST_TILE}px; position: relative; flex: none; }
+  .sheet { margin-top: -28px; border-radius: 28px 28px 0 0; border-top: 1px solid var(--border); background: var(--bg); padding: 28px 16px 50px; display: flex; flex-direction: column; gap: 16px; position: relative; }
+  [hidden] { display: none !important; }
+  .buttons { display: flex; flex-direction: column; gap: 12px; }
+  .err { display: flex; gap: 6px; color: #FF5A5F; font-size: 15px; align-items: flex-start; } .err::before { content: '!'; flex: none; width: 18px; height: 18px; border-radius: 9px; background: #FF5A5F; color: #fff; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .ok { font-size: 22px; } .bad { border-color: #FF5A5F !important; }
   .layer { position: absolute; inset: 0; }
   .abs { position: absolute; }
   .tile { background: ${BRAND.tile}; border: 1px solid ${BRAND.tileEdge}; }
-  .name { position: absolute; left: 16px; right: 16px; text-align: center; color: var(--text); }
+  .name { position: relative; text-align: center; color: ${BRAND.house}; }
   .name h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
-  .name p { margin: 6px 0 0; color: var(--muted); font-size: 16px; }
-  .form { position: absolute; left: 16px; right: 16px; display: flex; flex-direction: column; gap: 16px; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .name p { margin: 4px 0 0; color: ${BRAND.house}; opacity: 0.72; font-size: 17px; }
   .btn { min-height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px; }
   .apple { background: var(--text); color: var(--bg); } .google { background: var(--raised); color: var(--text); border: 1px solid var(--border); }
   .primary { background: #7C5CFF; color: #fff; }
@@ -103,13 +130,25 @@ const html = `<!doctype html>
 <body>
 <div class="phone dark" id="phone">
   <div class="screen">
-    <div class="name" id="name" style="top:${59 + 24 + 96 + 16}px"><h1>Sightline</h1><p>Sign in to see your cameras.</p></div>
-    <div class="form" id="form" style="top:${59 + 24 + 96 + 16 + 64 + 16}px">
-      <div class="card">
+    <div class="hero">
+      ${HERO_SVG}
+      <div class="slot" id="slot"></div>
+      <div class="name" id="name"><h1>Sightline</h1><p>Sign in to see your cameras.</p></div>
+    </div>
+    <div class="sheet" id="form">
+      <div class="buttons" id="buttons">
         <div class="btn apple"> Continue with Apple</div><div class="btn google">G&nbsp; Continue with Google</div>
-        <div class="or">or</div>
-        <div style="color:var(--muted);font-size:13px;font-weight:600">Email</div><div class="input">you@example.com</div>
-        <div class="btn primary">Email me a code</div><div class="small">No password needed. We’ll email you a 6-digit code.</div>
+        <div class="btn google">✉&nbsp; Continue with email</div>
+      </div>
+      <div class="buttons" id="email" hidden>
+        <div style="color:var(--muted);font-size:13px;font-weight:600">Email</div><div class="input bad" style="color:var(--text)">zach@gmail</div>
+        <div class="err">That email doesn’t look right</div>
+        <div class="btn primary">Email me a code</div>
+      </div>
+      <div class="buttons" id="code" hidden>
+        <div style="font-weight:700;font-size:20px;color:var(--text)">Check your email</div>
+        <div class="input" style="justify-content:center;letter-spacing:8px;color:var(--text)">482913</div>
+        <div class="btn primary ok">✓</div>
       </div>
       <div class="small">By continuing, you confirm you’re 13 or older and agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</div>
     </div>
@@ -125,12 +164,13 @@ const html = `<!doctype html>
   <h2>Sign-in opening</h2>
   <p>Runs the app's own timing code (<code>opening-timeline.ts</code>, <code>opening-frame.ts</code>) and traced shapes (<code>mark-geometry.ts</code>). Total: <b>${timeline.OPENING_TOTAL} ms</b>. <span id="clock"></span></p>
   <button id="play">Replay</button><button id="slow">Replay at ¼ speed</button><button id="theme">Light / dark</button>
+  <br>Sheet: <button data-show="buttons">Buttons</button><button data-show="email">Email error</button><button data-show="code">Code ✓</button>
   <label><input type="checkbox" id="reduce"> Reduce Motion (skips straight to the final layout)</label>
   <label>Scrub: <input type="range" id="scrub" min="0" max="${timeline.OPENING_TOTAL}" value="0" style="width:260px"></label>
   <h3>Differences from the app</h3>
   <ul>
     <li>The phone is an iPhone 390 × 844 pt with a 59 pt top inset; the splash centre and the tile position follow the app's formulas for that size. Android uses a 288 pt splash.</li>
-    <li>The form below the logo is a static HTML copy for timing only. The real form uses the app's components, the chosen accent colour and text size.</li>
+    <li>The sheet is a static HTML copy for timing and look only. The real form uses the app's components, the chosen accent colour and text size.</li>
     <li>The browser draws SVG and the launch image with its own antialiasing, so the handoff (launch image → shapes, first ${timeline.OPENING.handoff.dur} ms) may look slightly different from the phone.</li>
     <li>Frames run on <code>requestAnimationFrame</code>; on the phone they run on the UI thread through Reanimated.</li>
   </ul>
@@ -140,13 +180,16 @@ const html = `<!doctype html>
 (() => {
 ${motionSource()}
 const S = 300, W = 390, H = 844, TOP = 59;
-const rest = { x: W / 2, y: TOP + 24 + REST_TILE / 2 };
-const left = (W - S) / 2, top = (H - S) / 2, restScale = REST_MARK / S;
+// Measured from the laid-out slot, as the app measures its tile.
+const slotBox = () => { const a = $('slot').getBoundingClientRect(), b = $('phone').getBoundingClientRect(); return { x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2 }; };
 const $ = (id) => document.getElementById(id);
+let rest = slotBox();
+const left = (W - S) / 2, top = (H - S) / 2, restScale = REST_MARK / S;
 const u = (v) => (v * S) / 64;
 const lensPivot = u(${LENS.cx}) + 'px ' + u(${LENS.cy}) + 'px', housePivot = u(${HOUSE.base.x}) + 'px ' + u(${HOUSE.base.y}) + 'px';
 Object.assign($('mark').style, { left: left + 'px', top: top + 'px', width: S + 'px', height: S + 'px' });
-Object.assign($('badge').style, { left: rest.x - REST_TILE / 2 + 'px', top: rest.y - REST_TILE / 2 + 'px', width: REST_TILE + 'px', height: REST_TILE + 'px', borderRadius: REST_TILE_RADIUS + 'px' });
+const placeBadge = () => Object.assign($('badge').style, { left: rest.x - REST_TILE / 2 + 'px', top: rest.y - REST_TILE / 2 + 'px', width: REST_TILE + 'px', height: REST_TILE + 'px', borderRadius: REST_TILE_RADIUS + 'px' });
+placeBadge();
 for (const id of ['p-beam', 'p-blades', 'p-lid']) $(id).style.transformOrigin = lensPivot;
 $('p-house').style.transformOrigin = housePivot;
 const show = (el, o) => { el.style.opacity = o; el.style.display = o > 0 ? '' : 'none'; };
@@ -162,7 +205,7 @@ function render(ms) {
   $('p-blades').style.transform = 'rotate(' + f.bladesDeg + 'deg)';
   show($('p-lid'), f.lid > 0 ? 1 : 0); $('p-lid').style.transform = 'scale(' + f.lid + ')';
   $('name').style.opacity = f.name; $('name').style.transform = 'translateY(' + OPENING.name.rise * (1 - f.name) + 'px)';
-  $('form').style.opacity = f.form; $('form').style.transform = 'translateY(' + OPENING.form.rise * (1 - f.form) + 'px)';
+  $('form').style.opacity = f.form; $('form').style.transform = 'translateY(' + 56 * (1 - f.form) + 'px)';
   $('clock').textContent = Math.round(ms) + ' ms';
   $('scrub').value = ms;
 }
@@ -179,6 +222,10 @@ function play(speed) {
 $('play').onclick = () => play(1);
 $('slow').onclick = () => play(0.25);
 $('theme').onclick = () => { const p = $('phone'); p.classList.toggle('dark'); p.classList.toggle('light'); };
+for (const b of document.querySelectorAll('[data-show]')) b.onclick = () => {
+  for (const id of ['buttons', 'email', 'code']) $(id).hidden = id !== b.dataset.show;
+  rest = slotBox(); placeBadge(); render(OPENING_TOTAL);
+};
 $('scrub').oninput = (e) => { cancelAnimationFrame(raf); render(Number(e.target.value)); };
 $('raster').complete ? play(1) : $('raster').addEventListener('load', () => play(1));
 window.preview = { render, play };

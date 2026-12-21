@@ -1,26 +1,47 @@
 import { useSignIn, useSignUp } from '@clerk/expo';
+import * as Haptics from 'expo-haptics';
 import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
 import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View, type LayoutChangeEvent } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, {
+  Easing,
+  FadeIn,
+  useAnimatedStyle,
+  ZoomIn,
+  useReducedMotion,
+  useSharedValue,
+  withRepeat,
+  withSequence,
+  withTiming,
+} from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
+import { SignInHeroArt } from '@/auth/sign-in-hero-art';
 import { SignInOpening, type RestPoint } from '@/auth/sign-in-opening';
+import { SocialButton } from '@/auth/social-button';
 import { AppleButton, GoogleButton } from '@/auth/social-buttons';
 import { openingFrame } from '@/components/brand/opening-frame';
 import { OPENING, OPENING_TOTAL, REST_MARK, REST_TILE, REST_TILE_RADIUS } from '@/components/brand/opening-timeline';
 import { SightlineMark } from '@/components/brand/sightline-mark';
 import { Button, T, useScaledFont } from '@/components/ui/primitives';
+import { SymbolView } from '@/components/ui/symbol';
 import { PRIVACY_URL, TERMS_URL } from '@/config';
 import { useT } from '@/i18n/use-t';
+import { useApp } from '@/state/store';
 import { BRAND, space } from '@/theme/tokens';
 import { usePalette } from '@/theme/use-palette';
 
 /** Never keep someone on the launch screen if the image or layout doesn't report in. */
 const START_TIMEOUT_MS = 900;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+/** How far the sheet travels up as it appears. */
+const SHEET_RISE = 56;
+/** How long the ✓ shows on the button before the app takes over. */
+const SUCCESS_HOLD_MS = 550;
+const SHEET_RADIUS = 28;
 
 /**
  * The first screen for someone who isn't signed in. It opens with the logo's short story
@@ -37,6 +58,9 @@ export function SignInScreen() {
   const [rest, setRest] = useState<RestPoint | null>(null);
   const [imageReady, setImageReady] = useState(false);
   const tileRef = useRef<View>(null);
+  // Apple and Google come first; email waits behind its own button until it's wanted.
+  const [emailOpen, setEmailOpen] = useState(false);
+  const lastSignIn = useApp((s) => s.lastSignIn);
 
   // Where the tile is on screen decides where the logo glides to.
   const measureTile = (_: LayoutChangeEvent) => {
@@ -67,55 +91,78 @@ export function SignInScreen() {
     const n = openingFrame(clock.value).name;
     return { opacity: n, transform: [{ translateY: OPENING.name.rise * (1 - n) }] };
   });
-  const formStyle = useAnimatedStyle(() => {
+  // The sheet slides up from the bottom edge as the form's beat plays.
+  const sheetStyle = useAnimatedStyle(() => {
     const f = openingFrame(clock.value).form;
-    return { opacity: f, transform: [{ translateY: OPENING.form.rise * (1 - f) }] };
+    return { opacity: f, transform: [{ translateY: SHEET_RISE * (1 - f) }] };
   });
 
   const nameFont = useScaledFont('title');
+  const bodyFont = useScaledFont('body');
 
   return (
-    <View style={[styles.root, { backgroundColor: p.bg }]}>
+    // The top half is always the launch screen's night, in light and dark mode alike, so the
+    // opening hands over to it without a change of colour; the sheet below follows the theme.
+    <View style={[styles.root, { backgroundColor: BRAND.night }]}>
+      <StatusBar style="light" />
       <KeyboardAvoidingView style={styles.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView
-          contentContainerStyle={[styles.content, { paddingTop: insets.top + space.xl, paddingBottom: insets.bottom + space.lg }]}
+          contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled"
-          keyboardDismissMode="interactive">
-          {/* The logo on its tile. During the opening the copy above the screen stands in for it. */}
-          <View ref={tileRef} onLayout={measureTile} style={styles.tileSlot}>
-            {!opening && (
-              <>
-                <View style={[styles.tile, { backgroundColor: BRAND.tile, borderColor: BRAND.tileEdge }]} />
-                <SightlineMark size={REST_MARK} style={styles.restMark} />
-              </>
-            )}
+          keyboardDismissMode="interactive"
+          bounces={false}>
+          <View style={[styles.hero, { paddingTop: insets.top + space.xl }]}>
+            <SignInHeroArt />
+            {/* The logo on its tile. During the opening the copy above the screen stands in for it. */}
+            <View ref={tileRef} onLayout={measureTile} style={styles.tileSlot}>
+              {!opening && (
+                <>
+                  <View style={[styles.tile, { backgroundColor: BRAND.tile, borderColor: BRAND.tileEdge }]} />
+                  <SightlineMark size={REST_MARK} style={styles.restMark} />
+                </>
+              )}
+            </View>
+
+            <Animated.View style={nameStyle}>
+              <Text
+                accessibilityRole="header"
+                maxFontSizeMultiplier={nameFont.maxFontSizeMultiplier}
+                style={[nameFont.style, styles.center, { color: BRAND.house }]}>
+                Sightline
+              </Text>
+              <Text maxFontSizeMultiplier={bodyFont.maxFontSizeMultiplier} style={[bodyFont.style, styles.center, styles.tagline]}>
+                {t.auth.subtitle}
+              </Text>
+            </Animated.View>
           </View>
 
-          <Animated.View style={nameStyle}>
-            <Text
-              accessibilityRole="header"
-              maxFontSizeMultiplier={nameFont.maxFontSizeMultiplier}
-              style={[nameFont.style, styles.name, { color: p.text }]}>
-              Sightline
-            </Text>
-            <T muted style={styles.center}>
-              {t.auth.subtitle}
-            </T>
-          </Animated.View>
-
-          <Animated.View style={[styles.formWrap, formStyle]}>
-            <View style={[styles.card, { backgroundColor: p.surface, borderColor: p.border }]}>
+          <Animated.View
+            style={[
+              styles.sheet,
+              { backgroundColor: p.bg, borderColor: p.border, paddingBottom: insets.bottom + space.lg },
+              sheetStyle,
+            ]}>
+            <View style={styles.buttons}>
               {AppleButton && <AppleButton />}
               <GoogleButton />
-              <View style={styles.orRow}>
-                <View style={[styles.rule, { backgroundColor: p.border }]} />
-                <T v="caption" muted>
-                  {t.auth.or}
-                </T>
-                <View style={[styles.rule, { backgroundColor: p.border }]} />
-              </View>
-              <EmailCodeForm />
+              {emailOpen ? (
+                <Animated.View entering={reduceMotion ? undefined : FadeIn.duration(220)}>
+                  <EmailCodeForm />
+                </Animated.View>
+              ) : (
+                <SocialButton
+                  label={t.auth.continueEmail}
+                  onPress={() => setEmailOpen(true)}
+                  busy={false}
+                  background={p.surfaceRaised}
+                  foreground={p.text}
+                  border={p.border}
+                  icon={<SymbolView name="envelope" tintColor={p.text} size={20} />}
+                  badge={lastSignIn === 'email' ? t.auth.lastUsed : undefined}
+                />
+              )}
             </View>
+            {/* The small print sits at the bottom, out of the way. */}
             <Legal />
           </Animated.View>
         </ScrollView>
@@ -144,6 +191,8 @@ function EmailCodeForm() {
   const body = useScaledFont('body');
   const { signIn } = useSignIn();
   const { signUp } = useSignUp();
+  const setLast = useApp((s) => s.setLastSignIn);
+  const [shakeStyle, shake] = useShake();
   const [email, setEmail] = useState('');
   const [checked, setChecked] = useState(false);
   const [step, setStep] = useState<'email' | 'code'>('email');
@@ -152,6 +201,15 @@ function EmailCodeForm() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
+  // The code was right: the button turns into a ✓ for a moment, then the app opens.
+  const [done, setDone] = useState(false);
+  const reduceMotion = useReducedMotion();
+
+  const celebrate = async () => {
+    setDone(true);
+    void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    if (!reduceMotion) await new Promise((r) => setTimeout(r, SUCCESS_HOLD_MS));
+  };
 
   const trimmed = email.trim();
   const emailOk = EMAIL_RE.test(trimmed);
@@ -160,7 +218,7 @@ function EmailCodeForm() {
   const send = async () => {
     setChecked(true);
     setMessage(null);
-    if (!emailOk) return;
+    if (!emailOk) return shake();
     setBusy(true);
     try {
       let { error } = await signIn.emailCode.sendCode({ emailAddress: trimmed });
@@ -172,6 +230,7 @@ function EmailCodeForm() {
         if (!error) ({ error } = await signUp.verifications.sendEmailCode());
       }
       if (error) {
+        shake();
         setMessage(codeOf(error).startsWith('form_identifier') || codeOf(error).includes('email') ? t.auth.badEmail : t.auth.failed);
         return;
       }
@@ -204,19 +263,36 @@ function EmailCodeForm() {
     try {
       if (mode === 'signIn') {
         const { error } = await signIn.emailCode.verifyCode({ code: c });
-        if (error) return setMessage(codeOf(error).includes('expired') ? t.auth.expiredCode : t.auth.wrongCode);
+        if (error) {
+          shake();
+          return setMessage(codeOf(error).includes('expired') ? t.auth.expiredCode : t.auth.wrongCode);
+        }
         if (signIn.status !== 'complete') return setMessage(t.auth.needsMore);
-        const done = await signIn.finalize();
-        if (done.error) setMessage(t.auth.failed);
+        setLast('email');
+        await celebrate();
+        const result = await signIn.finalize();
+        if (result.error) {
+          setDone(false);
+          setMessage(t.auth.failed);
+        }
       } else {
         const { error } = await signUp.verifications.verifyEmailCode({ code: c });
-        if (error) return setMessage(codeOf(error).includes('expired') ? t.auth.expiredCode : t.auth.wrongCode);
+        if (error) {
+          shake();
+          return setMessage(codeOf(error).includes('expired') ? t.auth.expiredCode : t.auth.wrongCode);
+        }
         if (signUp.status !== 'complete') return setMessage(t.auth.needsMore);
-        const done = await signUp.finalize();
-        if (done.error) setMessage(t.auth.failed);
+        setLast('email');
+        await celebrate();
+        const result = await signUp.finalize();
+        if (result.error) {
+          setDone(false);
+          setMessage(t.auth.failed);
+        }
       }
       // Signed in: the app takes over from here (auth-gate.tsx).
     } catch {
+      setDone(false);
       setMessage(t.auth.failed);
     } finally {
       setBusy(false);
@@ -234,26 +310,32 @@ function EmailCodeForm() {
       <View style={styles.form}>
         <T v="heading">{t.auth.checkEmail}</T>
         <T muted>{t.auth.codeSent(trimmed)}</T>
-        <TextInput
-          value={code}
-          onChangeText={(v) => {
-            setCode(v);
-            setMessage(null);
-          }}
-          onSubmitEditing={() => void verify()}
-          accessibilityLabel={t.auth.codeLabel}
-          placeholder="123456"
-          placeholderTextColor={p.textMuted}
-          keyboardType="number-pad"
-          textContentType="oneTimeCode"
-          autoComplete="one-time-code"
-          maxLength={6}
-          autoFocus
-          maxFontSizeMultiplier={body.maxFontSizeMultiplier}
-          style={[input, styles.code]}
-        />
-        {message && <T style={{ color: p.danger }}>{message}</T>}
-        <Button title={t.auth.verify} onPress={() => void verify()} loading={busy} disabled={code.replace(/\D/g, '').length < 6} />
+        <Animated.View style={shakeStyle}>
+          <TextInput
+            value={code}
+            onChangeText={(v) => {
+              setCode(v);
+              setMessage(null);
+            }}
+            onSubmitEditing={() => void verify()}
+            accessibilityLabel={t.auth.codeLabel}
+            placeholder="123456"
+            placeholderTextColor={p.textMuted}
+            keyboardType="number-pad"
+            textContentType="oneTimeCode"
+            autoComplete="one-time-code"
+            maxLength={6}
+            autoFocus
+            maxFontSizeMultiplier={body.maxFontSizeMultiplier}
+            style={[input, styles.code]}
+          />
+        </Animated.View>
+        {message && <FieldError text={message} />}
+        {done ? (
+          <SuccessButton />
+        ) : (
+          <Button title={t.auth.verify} onPress={() => void verify()} loading={busy} disabled={code.replace(/\D/g, '').length < 6} />
+        )}
         {note && !message && (
           <T v="caption" muted style={styles.center}>
             {note}
@@ -281,30 +363,33 @@ function EmailCodeForm() {
       <T v="label" muted>
         {t.auth.emailLabel}
       </T>
-      <TextInput
-        value={email}
-        onChangeText={(v) => {
-          setEmail(v);
-          setMessage(null);
-          // Once it looks right again, drop the warning; a new one waits until they leave the field.
-          if (checked && EMAIL_RE.test(v.trim())) setChecked(false);
-        }}
-        onBlur={() => trimmed && setChecked(true)}
-        onSubmitEditing={() => void send()}
-        accessibilityLabel={t.auth.emailLabel}
-        accessibilityHint={showBad ? t.auth.badEmail : undefined}
-        placeholder={t.auth.emailPlaceholder}
-        placeholderTextColor={p.textMuted}
-        keyboardType="email-address"
-        textContentType="emailAddress"
-        autoComplete="email"
-        autoCapitalize="none"
-        autoCorrect={false}
-        returnKeyType="send"
-        maxFontSizeMultiplier={body.maxFontSizeMultiplier}
-        style={input}
-      />
-      {(showBad || message) && <T style={{ color: p.danger }}>{showBad ? t.auth.badEmail : message}</T>}
+      <Animated.View style={shakeStyle}>
+        <TextInput
+          value={email}
+          onChangeText={(v) => {
+            setEmail(v);
+            setMessage(null);
+            // Once it looks right again, drop the warning; a new one waits until they leave the field.
+            if (checked && EMAIL_RE.test(v.trim())) setChecked(false);
+          }}
+          onBlur={() => trimmed && setChecked(true)}
+          onSubmitEditing={() => void send()}
+          accessibilityLabel={t.auth.emailLabel}
+          accessibilityHint={showBad ? t.auth.badEmail : undefined}
+          placeholder={t.auth.emailPlaceholder}
+          placeholderTextColor={p.textMuted}
+          keyboardType="email-address"
+          textContentType="emailAddress"
+          autoComplete="email"
+          autoCapitalize="none"
+          autoCorrect={false}
+          returnKeyType="send"
+          autoFocus
+          maxFontSizeMultiplier={body.maxFontSizeMultiplier}
+          style={input}
+        />
+      </Animated.View>
+      {(showBad || message) && <FieldError text={showBad ? t.auth.badEmail : (message ?? '')} />}
       <Button title={t.auth.sendCode} onPress={() => void send()} loading={busy} />
       <T v="caption" muted style={styles.center}>
         {t.auth.noPassword}
@@ -313,6 +398,54 @@ function EmailCodeForm() {
       <View nativeID="clerk-captcha" />
     </View>
   );
+}
+
+/** What's wrong with a field, right under it: an icon and a short line, both in the danger colour. */
+function FieldError({ text }: { text: string }) {
+  const p = usePalette();
+  return (
+    <Animated.View entering={FadeIn.duration(160)} style={styles.fieldError} accessibilityLiveRegion="polite">
+      <SymbolView name="exclamationmark.circle.fill" tintColor={p.danger} size={18} />
+      <T style={{ ...styles.fieldErrorText, color: p.danger }}>{text}</T>
+    </Animated.View>
+  );
+}
+
+/** Where the Continue button was: the same shape, now a ✓, while the app gets ready to open. */
+function SuccessButton() {
+  const p = usePalette();
+  const t = useT();
+  return (
+    <View
+      style={[styles.success, { backgroundColor: p.accent }]}
+      accessible
+      accessibilityRole="text"
+      accessibilityLabel={t.auth.signedIn}
+      accessibilityLiveRegion="polite">
+      <Animated.View entering={ZoomIn.springify().damping(14)}>
+        <SymbolView name="checkmark.circle.fill" tintColor={p.accentText} size={26} />
+      </Animated.View>
+    </View>
+  );
+}
+
+/** A short side-to-side shake (and an error buzz) for a field that needs another look. */
+function useShake() {
+  const reduceMotion = useReducedMotion();
+  const x = useSharedValue(0);
+  const style = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
+  const shake = () => {
+    void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+    if (reduceMotion) return;
+    x.set(
+      withSequence(
+        withTiming(-8, { duration: 50 }),
+        withRepeat(withTiming(8, { duration: 90 }), 3, true),
+        withTiming(0, { duration: 50 }),
+      ),
+    );
+  };
+  return [style, shake] as const;
 }
 
 function Legal() {
@@ -336,17 +469,38 @@ function Legal() {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  content: { flexGrow: 1, paddingHorizontal: space.lg, gap: space.lg, alignItems: 'stretch' },
+  content: { flexGrow: 1 },
+  // Fills whatever the sheet leaves, with the logo and name sitting low, just above the sheet.
+  hero: {
+    flexGrow: 1,
+    minHeight: 300,
+    overflow: 'hidden',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    gap: space.lg,
+    paddingHorizontal: space.lg,
+    paddingBottom: space.xl + SHEET_RADIUS,
+  },
   tileSlot: { alignSelf: 'center', width: REST_TILE, height: REST_TILE, alignItems: 'center', justifyContent: 'center' },
   tile: { ...StyleSheet.absoluteFill, borderRadius: REST_TILE_RADIUS, borderWidth: 1 },
   restMark: { position: 'absolute', left: (REST_TILE - REST_MARK) / 2, top: (REST_TILE - REST_MARK) / 2 },
-  name: { textAlign: 'center' },
   center: { textAlign: 'center' },
-  formWrap: { gap: space.lg },
-  card: { borderRadius: 20, borderWidth: StyleSheet.hairlineWidth, padding: space.lg, gap: space.md },
-  orRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginVertical: space.xs },
-  rule: { flex: 1, height: StyleSheet.hairlineWidth },
+  tagline: { color: BRAND.house, opacity: 0.72, marginTop: space.xs },
+  // Overlaps the bottom of the hero so the night shows round its top corners.
+  sheet: {
+    marginTop: -SHEET_RADIUS,
+    borderTopLeftRadius: SHEET_RADIUS,
+    borderTopRightRadius: SHEET_RADIUS,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    paddingTop: space.lg + space.xs,
+    paddingHorizontal: space.lg,
+    gap: space.lg,
+  },
+  buttons: { gap: space.md },
   form: { gap: space.sm },
+  fieldError: { flexDirection: 'row', alignItems: 'flex-start', gap: space.xs },
+  fieldErrorText: { flex: 1 },
+  success: { minHeight: 52, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   input: { minHeight: 52, borderRadius: 12, borderWidth: 1.5, paddingHorizontal: space.md, paddingVertical: 12 },
   code: { letterSpacing: 8, textAlign: 'center', fontVariant: ['tabular-nums'] },
   links: { gap: 0 },

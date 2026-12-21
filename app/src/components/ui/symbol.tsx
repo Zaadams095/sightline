@@ -27,6 +27,7 @@ export const MATERIAL: Partial<Record<SFSymbol, AndroidSymbol>> = {
   'chevron.up': 'expand_less',
   'clock.arrow.circlepath': 'history',
   cloud: 'cloud',
+  envelope: 'mail',
   'exclamationmark.circle.fill': 'error',
   'externaldrive.connected.to.line.below': 'dns',
   faceid: 'face',

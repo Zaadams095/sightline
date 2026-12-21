@@ -8,6 +8,7 @@ import Svg, { Path } from 'react-native-svg';
 import { tr } from '@/i18n';
 import { useT } from '@/i18n/use-t';
 import { cancelled, SocialButton } from '@/auth/social-button';
+import { useApp } from '@/state/store';
 import { THIRD_PARTY } from '@/theme/tokens';
 import { usePalette } from '@/theme/use-palette';
 
@@ -29,6 +30,8 @@ export function GoogleButton() {
   const p = usePalette();
   const t = useT();
   const { startSSOFlow } = useSSO();
+  const last = useApp((s) => s.lastSignIn);
+  const setLast = useApp((s) => s.setLastSignIn);
   const [busy, setBusy] = useState(false);
   const go = async () => {
     setBusy(true);
@@ -37,7 +40,10 @@ export function GoogleButton() {
         strategy: 'oauth_google',
         redirectUrl: AuthSession.makeRedirectUri({ scheme: 'sightline', path: 'sso-callback' }),
       });
-      if (createdSessionId && setActive) await setActive({ session: createdSessionId });
+      if (createdSessionId && setActive) {
+        setLast('google');
+        await setActive({ session: createdSessionId });
+      }
     } catch (e) {
       if (!cancelled(e)) Alert.alert(t.auth.continueGoogle, tr().auth.failed);
     } finally {
@@ -53,6 +59,7 @@ export function GoogleButton() {
       foreground={p.text}
       border={p.border}
       icon={<GoogleG />}
+      badge={last === 'google' ? t.auth.lastUsed : undefined}
     />
   );
 }
