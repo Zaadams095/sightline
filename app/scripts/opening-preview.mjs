@@ -78,20 +78,21 @@ const PARTS = {
 const { HERO, HERO_CY, HERO_STARS } = heroGeo;
 const HERO_SVG = `<svg class="layer" viewBox="0 0 ${HERO.W} ${HERO.H}" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="dawn" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${BRAND.beam}" stop-opacity="0.75"/>
-      <stop offset="0.45" stop-color="${BRAND.glow}" stop-opacity="0.32"/><stop offset="1" stop-color="${BRAND.glow}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="dawn" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${BRAND.beam}" stop-opacity="${HERO.glow.core}"/>
+      <stop offset="0.45" stop-color="${BRAND.glow}" stop-opacity="${HERO.glow.mid}"/><stop offset="1" stop-color="${BRAND.glow}" stop-opacity="0"/></radialGradient>
     <linearGradient id="ground" x1="0" y1="${HERO.HORIZON}" x2="0" y2="${HERO.H}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${BRAND.lensBarrel}"/>
       <stop offset="0.35" stop-color="${BRAND.lensBody}"/><stop offset="1" stop-color="${BRAND.night}"/></linearGradient>
     <linearGradient id="rim" x1="0" y1="0" x2="${HERO.W}" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0.05" stop-color="${BRAND.rim}" stop-opacity="0"/>
       <stop offset="0.5" stop-color="${BRAND.rim}"/><stop offset="0.95" stop-color="${BRAND.rim}" stop-opacity="0"/></linearGradient>
     <linearGradient id="shine" x1="0" y1="0" x2="${HERO.W}" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0.3" stop-color="${BRAND.glint}" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="${BRAND.glint}" stop-opacity="0.85"/><stop offset="0.7" stop-color="${BRAND.glint}" stop-opacity="0"/></linearGradient>
+      <stop offset="0.5" stop-color="${BRAND.glint}" stop-opacity="${HERO.glow.shine}"/><stop offset="0.7" stop-color="${BRAND.glint}" stop-opacity="0"/></linearGradient>
   </defs>
   <rect x="-${HERO.W}" y="-${HERO.H}" width="${HERO.W * 3}" height="${HERO.H * 3}" fill="${BRAND.night}"/>
   ${HERO_STARS.map(([x, y, r, o]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${BRAND.house}" opacity="${o}"/>`).join('')}
   <ellipse cx="${HERO.W / 2}" cy="${HERO.HORIZON - HERO.dawn.lift}" rx="${HERO.dawn.rx}" ry="${HERO.dawn.ry}" fill="url(#dawn)"/>
   <circle cx="${HERO.W / 2}" cy="${HERO_CY}" r="${HERO.R}" fill="url(#ground)"/>
-  <circle cx="${HERO.W / 2}" cy="${HERO_CY}" r="${HERO.R}" fill="none" stroke="url(#rim)" stroke-width="2"/>
+  <circle cx="${HERO.W / 2}" cy="${HERO_CY}" r="${HERO.R}" fill="none" stroke="url(#rim)" stroke-width="${HERO.glow.bloomWidth}" opacity="${HERO.glow.bloomOpacity}"/>
+  <circle cx="${HERO.W / 2}" cy="${HERO_CY}" r="${HERO.R}" fill="none" stroke="url(#rim)" stroke-width="${HERO.glow.rimWidth}"/>
   <circle cx="${HERO.W / 2}" cy="${HERO_CY}" r="${HERO.R - 0.5}" fill="none" stroke="url(#shine)" stroke-width="1"/>
 </svg>`;
 

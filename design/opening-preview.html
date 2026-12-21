@@ -36,20 +36,21 @@
     <div class="hero">
       <svg class="layer" viewBox="0 0 390 540" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="dawn" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7B4DFF" stop-opacity="0.75"/>
-      <stop offset="0.45" stop-color="#5B3DFF" stop-opacity="0.32"/><stop offset="1" stop-color="#5B3DFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="dawn" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7B4DFF" stop-opacity="1"/>
+      <stop offset="0.45" stop-color="#5B3DFF" stop-opacity="0.55"/><stop offset="1" stop-color="#5B3DFF" stop-opacity="0"/></radialGradient>
     <linearGradient id="ground" x1="0" y1="210" x2="0" y2="540" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1D1844"/>
       <stop offset="0.35" stop-color="#0C0D1F"/><stop offset="1" stop-color="#080A14"/></linearGradient>
     <linearGradient id="rim" x1="0" y1="0" x2="390" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0.05" stop-color="#B98BFF" stop-opacity="0"/>
       <stop offset="0.5" stop-color="#B98BFF"/><stop offset="0.95" stop-color="#B98BFF" stop-opacity="0"/></linearGradient>
     <linearGradient id="shine" x1="0" y1="0" x2="390" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0.3" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.85"/><stop offset="0.7" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="0.7" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
   </defs>
   <rect x="-390" y="-540" width="1170" height="1620" fill="#080A14"/>
   <circle cx="34" cy="62" r="1.1" fill="#F6F4FF" opacity="0.55"/><circle cx="72" cy="128" r="0.8" fill="#F6F4FF" opacity="0.35"/><circle cx="108" cy="38" r="0.9" fill="#F6F4FF" opacity="0.45"/><circle cx="146" cy="96" r="1.2" fill="#F6F4FF" opacity="0.3"/><circle cx="188" cy="24" r="0.7" fill="#F6F4FF" opacity="0.5"/><circle cx="226" cy="74" r="1" fill="#F6F4FF" opacity="0.4"/><circle cx="262" cy="132" r="0.8" fill="#F6F4FF" opacity="0.3"/><circle cx="300" cy="46" r="1.2" fill="#F6F4FF" opacity="0.55"/><circle cx="336" cy="104" r="0.9" fill="#F6F4FF" opacity="0.4"/><circle cx="362" cy="30" r="0.7" fill="#F6F4FF" opacity="0.35"/><circle cx="18" cy="168" r="0.8" fill="#F6F4FF" opacity="0.25"/><circle cx="372" cy="176" r="0.9" fill="#F6F4FF" opacity="0.25"/><circle cx="128" cy="160" r="0.6" fill="#F6F4FF" opacity="0.25"/><circle cx="244" cy="170" r="0.6" fill="#F6F4FF" opacity="0.2"/>
-  <ellipse cx="195" cy="216" rx="304" ry="150" fill="url(#dawn)"/>
+  <ellipse cx="195" cy="216" rx="330" ry="175" fill="url(#dawn)"/>
   <circle cx="195" cy="850" r="640" fill="url(#ground)"/>
-  <circle cx="195" cy="850" r="640" fill="none" stroke="url(#rim)" stroke-width="2"/>
+  <circle cx="195" cy="850" r="640" fill="none" stroke="url(#rim)" stroke-width="12" opacity="0.4"/>
+  <circle cx="195" cy="850" r="640" fill="none" stroke="url(#rim)" stroke-width="2.5"/>
   <circle cx="195" cy="850" r="639.5" fill="none" stroke="url(#shine)" stroke-width="1"/>
 </svg>
       <div class="slot" id="slot"></div>

@@ -12,7 +12,9 @@ export const HERO = {
   R: 640,
   HORIZON: 210,
   /** The violet dawn behind the horizon. */
-  dawn: { rx: 304, ry: 150, lift: -6 },
+  dawn: { rx: 330, ry: 175, lift: -6 },
+  /** How bright it all is: the dawn's centre and middle, the rim, a soft bloom round the rim, and its white top line. */
+  glow: { core: 1, mid: 0.55, rimWidth: 2.5, bloomWidth: 12, bloomOpacity: 0.4, shine: 1 },
 } as const;
 
 /** The planet's centre (below the grid). */
